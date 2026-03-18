@@ -16,6 +16,7 @@ const skillIcons = {
   "Node.js": "/Node.png",
   "Python": "/python.png",
   "PHP": "/php.png",
+  "Laravel": "/laravel.png",
   "Flask": "/flask.png",
 
   // Database
@@ -51,6 +52,7 @@ const skills = [
       { name: "Node.js", icon: skillIcons["Node.js"] },
       { name: "Python", icon: skillIcons["Python"] },
       { name: "PHP", icon: skillIcons["PHP"] },
+      { name: "Laravel", icon: skillIcons["Laravel"] },
       { name: "Flask", icon: skillIcons["Flask"] },
     ],
   },

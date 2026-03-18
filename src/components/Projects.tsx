@@ -144,6 +144,33 @@ const freelanceProjects = [
 
 const upcomingProjects = [
   {
+    title: "School Management System",
+    role: "Full-stack Developer",
+    date: "March 2026 - Present",
+    description: "A full-stack school management platform covering student enrolment, fee management, timetabling, academic reporting, and a real-time admin dashboard.",
+    longDescription: "This School Management System is a comprehensive platform built with a Laravel REST API backend and a React/TypeScript frontend. The system handles student enrolment, fee collection and tracking, class timetabling, attendance monitoring, and academic reporting. Role-based access control separates Admin, Teacher, and Parent/Student views, each with tailored dashboards. The admin panel features live data visualisation of attendance trends and fee collection analytics powered by Recharts.",
+    technologies: ["Laravel", "React", "TypeScript", "MySQL", "Tailwind CSS", "shadcn/ui", "Laravel Sanctum", "Recharts"],
+    status: "In Development",
+    progress: 40,
+    expectedLaunch: "Q3 2026",
+    features: [
+      "Student enrolment & profile management",
+      "Fee management with payment tracking",
+      "Class timetabling & attendance monitoring",
+      "Role-based access control (Admin, Teacher, Parent/Student)",
+      "Real-time dashboard with data visualisation",
+      "Academic reporting & grade management",
+    ],
+    image: "/school_management.png",
+    challenges: "Designing a normalised multi-tenant MySQL schema that efficiently handles complex relational data — students, teachers, classes, grades, and fee transactions — while keeping queries performant at scale.",
+    solutions: "Architected a clean Laravel API with indexed relational schemas and Laravel Sanctum for secure token-based authentication. React Query is used on the frontend to cache and sync server state, keeping the dashboard responsive.",
+    highlights: [
+      "Core Laravel API and MySQL schema complete — all major entities modelled and endpoints documented in Postman",
+      "Implementing role-based access control with Laravel Sanctum token authentication",
+      "Building real-time fee collection and attendance analytics dashboard with Recharts and Tailwind CSS",
+    ]
+  },
+  {
     title: "Chama Web3 Platform",
     role: "Full-stack Blockchain Developer",
     date: "In Progress - 2025",
