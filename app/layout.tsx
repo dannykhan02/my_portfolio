@@ -3,8 +3,8 @@ import "@fontsource-variable/funnel-display";
 import "@fontsource-variable/funnel-sans";
 import "@fontsource/ibm-plex-mono/400";
 import "./globals.css";
-import { person, projects, selectedWork, certifications } from "@/content/site";
-import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION } from "@/lib/seo";
+import { person, projects, projectOrder, certifications } from "@/content/site";
+import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, projectUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#fbfcfc" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const featured = selectedWork
+  const featured = projectOrder()
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is (typeof projects)[number] => Boolean(p));
   // One linked graph: the site, the profile page, the person, and their work
@@ -71,7 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         jobTitle: "Full-stack developer",
         email: `mailto:${person.email}`,
         address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
-        knowsAbout: ["React", "TypeScript", "Next.js", "Laravel", "PHP", "Python", "PostgreSQL", "M-Pesa API", "Paystack"],
+        knowsAbout: [...new Set(projects.flatMap((p) => p.stack))],
         hasCredential: certifications.map((c) => ({
           "@type": "EducationalOccupationalCredential",
           name: c.title,
@@ -82,18 +82,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {
         "@type": "ItemList",
         "@id": `${SITE_URL}/#work`,
-        name: "Selected work",
+        name: "Projects",
         itemListElement: featured.map((p, i) => ({
           "@type": "ListItem",
           position: i + 1,
           item: {
             "@type": "CreativeWork",
+            "@id": `${SITE_URL}${projectUrl(p.slug)}#project`,
+            url: `${SITE_URL}${projectUrl(p.slug)}`,
             name: p.title,
             description: p.summary,
             dateCreated: p.year,
             image: `${SITE_URL}${p.image}`,
             creator: { "@id": `${SITE_URL}/#person` },
-            ...(p.live ? { url: p.live } : {}),
+            ...(p.live ? { sameAs: [p.live] } : {}),
           },
         })),
       },

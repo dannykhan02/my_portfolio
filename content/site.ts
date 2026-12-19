@@ -9,7 +9,7 @@ export const person = {
   whatsapp: "254746604602",
   whatsappDisplay: "+254 746 604 602",
   cv: "/Daniel-Kemboi-CV.docx",
-  intro: "Lately I've been working on document AI, event ticketing and payments.",
+  intro: "My work spans document AI, event ticketing, school and hostel systems, online bookings and M-Pesa payments.",
   socials: [
     { label: "GitHub", handle: "dannykhan02", href: "https://github.com/dannykhan02" },
     { label: "LinkedIn", handle: "daniel-kemboi", href: "https://www.linkedin.com/in/daniel-kemboi-73386a293/" },
@@ -362,6 +362,12 @@ export const skills: { group: string; items: string[] }[] = [
 ];
 
 // Projects shown in the Work index, in order. Those with a case study open into one.
+// Order used for "next project" links on project pages: featured work first
+export const projectOrder = (): string[] => [
+  ...selectedWork,
+  ...projects.map((p) => p.slug).filter((slug) => !selectedWork.includes(slug)),
+];
+
 export const selectedWork = ["docintel", "kibo", "hostels", "ticketing", "aceoffades"];
 
 type Point = { id: string; title: string; body: string; metricLabel: string; metric: string; x: number; y: number };
@@ -393,21 +399,4 @@ export const caseStudies: Record<string, { terrain: string; points: Point[] }> =
       { id: "03", title: "Secure sign-in", body: "JWT sign-in with role-based access keeps student and admin areas apart.", metricLabel: "Access", metric: "Role-based", x: 84, y: 70 },
     ],
   },
-};
-
-// Your icon collection, matched to stack names. Items without an icon show as text only.
-export const stackIcons: Record<string, string> = {
-  React: "/React.png",
-  TypeScript: "/Typescript.png",
-  JavaScript: "/javascript.png",
-  Flask: "/flask.png",
-  PostgreSQL: "/postgresql.png",
-  MySQL: "/mysql.png",
-  Laravel: "/laravel.png",
-  PHP: "/php.png",
-  Python: "/python.png",
-  Vite: "/vite.png",
-  "Node.js": "/Node.png",
-  Docker: "/docker.png",
-  CSS: "/Css.png",
 };

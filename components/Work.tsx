@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import Chapter from "./Chapter";
 import CaseStudy from "./CaseStudy";
 import { caseStudies, projects, selectedWork } from "@/content/site";
+import { projectUrl } from "@/lib/seo";
 
 export default function Work() {
   const list = selectedWork.map((slug) => projects.find((p) => p.slug === slug)!);
@@ -42,6 +43,7 @@ export default function Work() {
     >
       <Index list={list} current={slug} onOpen={open} />
       <CaseStudy key={slug} slug={slug} />
+      <MoreWork />
     </Chapter>
   );
 }
@@ -75,7 +77,7 @@ function Index({
             <span className="index-status" data-status={p.status}>
               {p.status}
             </span>
-            <span className="index-action">{hasCase ? "Case study" : "Live site"}</span>
+            <span className="index-action">{hasCase ? "Case study" : "Project page"}</span>
           </>
         );
         return (
@@ -85,14 +87,35 @@ function Index({
                 {inner}
               </button>
             ) : (
-              <a href={p.live} target="_blank" rel="noopener noreferrer">
+              <a href={projectUrl(p.slug)}>
                 {inner}
-                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             )}
           </li>
         );
       })}
     </ul>
+  );
+}
+
+// Every other project, as plain links to its own page
+function MoreWork() {
+  const rest = projects.filter((p) => !selectedWork.includes(p.slug));
+  return (
+    <nav className="more-work" aria-labelledby="more-work-title">
+      <h3 id="more-work-title">More projects</h3>
+      <ul role="list">
+        {rest.map((p) => (
+          <li key={p.slug}>
+            <a href={projectUrl(p.slug)}>
+              <span className="more-title">{p.title}</span>
+              <span className="more-meta">
+                {p.kind === "Client" ? "Client work" : "Product"}, {p.year}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

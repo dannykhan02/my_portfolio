@@ -6,4 +6,6 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://dannykhan0
 
 export const SITE_TITLE = "Daniel Kemboi, full-stack developer in Nairobi, Kenya";
 export const SITE_DESCRIPTION =
-  "Daniel Kemboi is a full-stack developer in Nairobi, Kenya, working in React, TypeScript, Laravel and Python on document AI, event ticketing and M-Pesa and Paystack payments.";
+  "Full-stack developer in Nairobi, Kenya. React, TypeScript, Laravel and Python apps for document AI, ticketing, schools, hostels, bookings and M-Pesa payments.";
+
+export const projectUrl = (slug: string) => `/work/${slug}/`;

@@ -134,6 +134,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
             ))}
           </ul>
           <div className="cs-links">
+            <a href={`/work/${project.slug}/`}>Full project page</a>
             {project.live && (
               <a href={project.live} target="_blank" rel="noopener noreferrer">
                 Visit live site<span className="sr-only"> (opens in a new tab)</span>

@@ -6,13 +6,15 @@ import NairobiClock from "./NairobiClock";
 import { contactLinks } from "./contactLinks";
 import { person } from "@/content/site";
 
-const links = [
-  { href: "#work", label: "Work", note: "DocIntel, Kibo Pass and other projects" },
-  { href: "#about", label: "About", note: "Background, experience and how I work" },
+const navLinks = (base: string) => [
+  { href: `${base}#work`, label: "Work", note: "DocIntel, Kibo Pass and other projects" },
+  { href: `${base}#about`, label: "About", note: "Background, experience and how I work" },
   { href: "#contact", label: "Contact", note: "Email, WhatsApp and profiles" },
 ];
 
-export default function TopBar() {
+// On the home page links are in-page anchors; on project pages they point back home.
+export default function TopBar({ home = true }: { home?: boolean }) {
+  const links = navLinks(home ? "" : "/");
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
@@ -25,7 +27,7 @@ export default function TopBar() {
 
   return (
     <header className="bar">
-      <a href="#top" className="bar-brand" aria-label={`${person.name}, back to top`}>
+      <a href={home ? "#top" : "/"} className="bar-brand" aria-label={home ? `${person.name}, back to top` : `${person.name}, home`}>
         <span className="bar-mark" aria-hidden="true">DK</span>
         <span className="bar-name">{person.name}</span>
         <span className="bar-muted bar-hide-sm">Full-stack developer</span>
