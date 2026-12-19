@@ -13,7 +13,7 @@ export default function AtWork() {
       >
         <title id="atwork-title">Illustration of {person.name} working</title>
         <desc id="atwork-desc">
-          A developer sits at a desk typing on a laptop while lines of code appear on a monitor beside a mug of tea.
+          A developer sits at a desk typing on a laptop. Code appears on the monitor line by line: a checkout that pays for a cart, issues tickets and notifies the buyer, followed by a note that all tests passed.
         </desc>
 
         {/* room */}
@@ -25,15 +25,26 @@ export default function AtWork() {
         <g className="aw-monitor">
           <rect x="222" y="150" width="150" height="104" rx="6" fill="#1a2b32" />
           <rect x="230" y="158" width="134" height="88" rx="2" fill="#243640" />
-          <g className="aw-code">
-            <rect className="aw-line l1" x="238" y="168" width="70" height="5" rx="2.5" fill="#abe5d8" />
-            <rect className="aw-line l2" x="246" y="180" width="90" height="5" rx="2.5" fill="#8fa3ad" />
-            <rect className="aw-line l3" x="246" y="192" width="58" height="5" rx="2.5" fill="#abe5d8" />
-            <rect className="aw-line l4" x="254" y="204" width="80" height="5" rx="2.5" fill="#8fa3ad" />
-            <rect className="aw-line l5" x="246" y="216" width="44" height="5" rx="2.5" fill="#fbfcfc" />
-            <rect className="aw-line l6" x="238" y="228" width="30" height="5" rx="2.5" fill="#abe5d8" />
+          <defs>
+            <clipPath id="aw-screen">
+              <rect x="230" y="158" width="134" height="88" />
+            </clipPath>
+          </defs>
+          {/* real code, typed out character by character */}
+          <g className="aw-code" clipPath="url(#aw-screen)">
+            <text x="237" y="172.0" className="aw-code-text"><tspan className="c-k">{"const\u00a0"}</tspan><tspan className="c-t">{"order\u00a0=\u00a0"}</tspan><tspan className="c-k">{"await\u00a0"}</tspan><tspan className="c-f">{"pay(cart)"}</tspan></text>
+            <g className="aw-cover cv0"><rect x="236" y="165.5" width="140" height="9" fill="#243640" /><rect className="aw-caret" x="236" y="166.0" width="1.6" height="7.5" fill="#fbfcfc" /></g>
+            <text x="237" y="184.5" className="aw-code-text"><tspan className="c-k">{"if\u00a0"}</tspan><tspan className="c-t">{"(order.paid)\u00a0{"}</tspan></text>
+            <g className="aw-cover cv1"><rect x="236" y="178.0" width="140" height="9" fill="#243640" /><rect className="aw-caret" x="236" y="178.5" width="1.6" height="7.5" fill="#fbfcfc" /></g>
+            <text x="237" y="197.0" className="aw-code-text"><tspan className="c-f">{"\u00a0\u00a0issueTickets"}</tspan><tspan className="c-t">{"(order)"}</tspan></text>
+            <g className="aw-cover cv2"><rect x="236" y="190.5" width="140" height="9" fill="#243640" /><rect className="aw-caret" x="236" y="191.0" width="1.6" height="7.5" fill="#fbfcfc" /></g>
+            <text x="237" y="209.5" className="aw-code-text"><tspan className="c-f">{"\u00a0\u00a0notify"}</tspan><tspan className="c-t">{"(order.buyer)"}</tspan></text>
+            <g className="aw-cover cv3"><rect x="236" y="203.0" width="140" height="9" fill="#243640" /><rect className="aw-caret" x="236" y="203.5" width="1.6" height="7.5" fill="#fbfcfc" /></g>
+            <text x="237" y="222.0" className="aw-code-text"><tspan className="c-t">{"}"}</tspan></text>
+            <g className="aw-cover cv4"><rect x="236" y="215.5" width="140" height="9" fill="#243640" /><rect className="aw-caret" x="236" y="216.0" width="1.6" height="7.5" fill="#fbfcfc" /></g>
+            <text x="237" y="234.5" className="aw-code-text"><tspan className="c-c">{"//\u00a0all\u00a0tests\u00a0passed"}</tspan></text>
+            <g className="aw-cover cv5"><rect x="236" y="228.0" width="140" height="9" fill="#243640" /><rect className="aw-caret" x="236" y="228.5" width="1.6" height="7.5" fill="#fbfcfc" /></g>
           </g>
-          <rect className="aw-cursor" x="272" y="227" width="3" height="8" fill="#fbfcfc" />
           <rect x="290" y="254" width="14" height="40" fill="#2f4652" />
           <rect x="270" y="292" width="54" height="8" rx="3" fill="#2f4652" />
         </g>
@@ -43,12 +54,12 @@ export default function AtWork() {
         <rect x="40" y="312" width="10" height="120" fill="#2f4652" />
         <rect x="360" y="312" width="10" height="120" fill="#2f4652" />
 
-        {/* mug with steam */}
+        {/* mug with steam, at the free end of the desk */}
         <g>
-          <path className="aw-steam s1" d="M346 262 q-6 -10 0 -20 q6 -10 0 -20" fill="none" stroke="#9aa5ab" strokeWidth="2.5" strokeLinecap="round" />
-          <path className="aw-steam s2" d="M356 264 q-6 -10 0 -20 q6 -10 0 -20" fill="none" stroke="#9aa5ab" strokeWidth="2.5" strokeLinecap="round" />
-          <rect x="336" y="270" width="28" height="30" rx="4" fill="#fbfcfc" />
-          <path d="M364 278 h6 a7 7 0 0 1 0 14 h-6" fill="none" stroke="#fbfcfc" strokeWidth="4" />
+          <path className="aw-steam s1" d="M33 262 q-6 -10 0 -20 q6 -10 0 -20" fill="none" stroke="#9aa5ab" strokeWidth="2.5" strokeLinecap="round" />
+          <path className="aw-steam s2" d="M43 264 q-6 -10 0 -20 q6 -10 0 -20" fill="none" stroke="#9aa5ab" strokeWidth="2.5" strokeLinecap="round" />
+          <rect x="24" y="270" width="26" height="30" rx="4" fill="#fbfcfc" />
+          <path d="M24 278 h-5 a7 7 0 0 0 0 14 h5" fill="none" stroke="#fbfcfc" strokeWidth="4" />
         </g>
 
         {/* chair */}
