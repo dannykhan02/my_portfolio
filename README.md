@@ -1,57 +1,31 @@
-# My Portfolio
+# Daniel Kemboi, portfolio
 
-This is a personal portfolio project built with modern web development tools. It showcases my work, projects, and skills as a developer.
+Personal portfolio built with Next.js (App Router), TypeScript and Motion.
 
-## 🚀 Technologies Used
+The hero is a split-flap departures board that flips in on load (and again on hover).
+Projects are listed like a departures board: each row opens into a short case study.
 
-- **Vite** – Fast build tool and development server
-- **TypeScript** – Type-safe JavaScript
-- **React** – Component-based UI framework
-- **Tailwind CSS** – Utility-first CSS framework
-- **shadcn/ui** – Reusable UI components built on top of Radix UI
-
-## 📦 Getting Started
-
-To run this project locally, make sure you have **Node.js** and **npm** installed.
-
-### Installation
-
-1. **Clone the repository**
+## Run it
 
 ```bash
-git clone <YOUR_GIT_URL>
-cd <YOUR_PROJECT_FOLDER>
-
-
-# Step 3: Install the necessary dependencies.
 npm install
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm run dev     # http://localhost:3000
+npm run build   # static site in ./out
 ```
 
-**Edit a file directly in GitHub**
+## Edit content
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+All text, projects, experience and skills live in `content/site.ts`.
+Adding a project is a data edit: add an entry to `projects` and drop its screenshot in `public/`.
 
-**Use GitHub Codespaces**
+## Deploy
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+The site builds to static files (`output: "export"`), so it can go on Netlify, Vercel or any static host.
 
-## What technologies are used for this project?
+- Netlify: build command `npm run build`, publish directory `out`.
+- Vercel: import the repo; no settings needed.
 
-This project is built with:
+## Accessibility and motion
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-
+- The board respects `prefers-reduced-motion` and shows the final text with no flipping.
+- Project rows are buttons with `aria-expanded`; everything works with the keyboard.

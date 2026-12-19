@@ -1,0 +1,321 @@
+// All portfolio content lives here. Adding a project is a data edit, not a code change.
+
+export const person = {
+  name: "Daniel Kemboi",
+  fullName: "Daniel Kemboi Kimaiyo",
+  role: "Full-stack developer",
+  city: "Nairobi, Kenya",
+  email: "danielkemboi462@gmail.com",
+  whatsapp: "254746604602",
+  whatsappDisplay: "+254 746 604 602",
+  cv: "/Daniel-Kemboi-CV.docx",
+  photo: "/profile-picture.png",
+  intro:
+    "I build web apps that take payments, sell tickets and manage bookings, mostly for Kenyan businesses, from the database to the last button.",
+  socials: [
+    { label: "GitHub", handle: "dannykhan02", href: "https://github.com/dannykhan02" },
+    { label: "LinkedIn", handle: "daniel-kemboi", href: "https://www.linkedin.com/in/daniel-kemboi-73386a293/" },
+    { label: "Instagram", handle: "danny_khan01", href: "https://www.instagram.com/danny_khan01" },
+  ],
+};
+
+export const about = [
+  "I'm a full-stack developer working across React, TypeScript, Python, PHP and Laravel. Most of what I ship handles money or bookings: M-Pesa and Paystack checkouts, ticket sales, hostel reservations, school fees.",
+  "I care about the parts people don't see until they break: authentication, role-based access, payment callbacks, and databases that stay fast as they grow.",
+  "I work well alone or leading a small team, and I'm currently taking on freelance projects.",
+];
+
+export type Status = "Live" | "In progress";
+
+export type Project = {
+  slug: string;
+  title: string;
+  year: string;
+  role: string;
+  summary: string;
+  overview: string;
+  challenge: string;
+  approach: string;
+  highlights: string[];
+  stack: string[];
+  status: Status;
+  image: string;
+  live?: string;
+  code?: string;
+  kind: "Product" | "Client";
+};
+
+export const projects: Project[] = [
+  {
+    slug: "ticketing",
+    title: "Ticketing System",
+    year: "2024",
+    role: "Technical lead",
+    kind: "Product",
+    summary: "End-to-end ticket management with role-based access, automated notifications, M-Pesa and Paystack payments, and an analytics dashboard.",
+    overview:
+      "A ticketing platform built for high volume, with real-time updates and reporting that turns ticket history into business insight. I led the technical side of the build.",
+    challenge:
+      "Handling a high volume of tickets with real-time updates, while keeping a complete history for reporting.",
+    approach:
+      "A dashboard with real-time WebSocket notifications, and database indexing that cut ticket resolution time by 40%.",
+    highlights: [
+      "Real-time notifications over WebSockets",
+      "M-Pesa and Paystack payment flows",
+      "Reporting dashboards for business insight",
+    ],
+    stack: ["TypeScript", "React", "Redux", "Flask", "PostgreSQL", "M-Pesa API", "Paystack"],
+    status: "Live",
+    image: "/ticketing_system.png",
+    live: "https://pulse-ticket-verse.netlify.app",
+    code: "https://github.com/JBcollo2/pulse",
+  },
+  {
+    slug: "hostels",
+    title: "Moringa Hostel App",
+    year: "2025",
+    role: "Full-stack developer",
+    kind: "Product",
+    summary: "Student accommodation search, booking and M-Pesa payment, with admin dashboards.",
+    overview:
+      "A platform connecting students with accommodation. I built both the frontend and backend: search, booking, payments and the admin side.",
+    challenge:
+      "Complex search queries and heavy, high-resolution photos, without slowing the site down or weakening sign-in security.",
+    approach:
+      "JWT authentication with role-based access, and lazy-loaded images that halved page load times.",
+    highlights: [
+      "Authentication with role-based access control",
+      "M-Pesa payments for bookings",
+      "Admin functions in Flask, deployed on cPanel",
+    ],
+    stack: ["React", "Flask", "SQLAlchemy", "M-Pesa API", "Tailwind CSS"],
+    status: "Live",
+    image: "/Moringa_Hostel.png",
+    live: "https://moringahostels.netlify.app",
+    code: "https://github.com/JBcollo1/front-end-hostels",
+  },
+  {
+    slug: "magnet",
+    title: "Magnet Custom System",
+    year: "2024",
+    role: "Solo developer",
+    kind: "Product",
+    summary: "Custom fridge-magnet orders: design upload, order tracking and delivery across several cities.",
+    overview:
+      "A complete ordering system for custom magnets, built alone. Customers upload a design, pay, and follow the order until it's delivered.",
+    challenge:
+      "Making design uploads easy for customers while keeping orders and deliveries in several cities in sync.",
+    approach:
+      "Careful file-upload handling and a simple design step that cut order completion time by 60%.",
+    highlights: [
+      "Design upload and preview",
+      "Multi-city delivery coordination",
+      "Order tracking and customer profiles",
+    ],
+    stack: ["TypeScript", "Flask", "SQLAlchemy", "M-Pesa API", "Tailwind CSS"],
+    status: "Live",
+    image: "/magnet.png",
+    live: "https://magnet12.netlify.app/",
+    code: "https://github.com/JBcollo1/magnet",
+  },
+  {
+    slug: "school",
+    title: "School Management System",
+    year: "2026",
+    role: "Full-stack developer",
+    kind: "Product",
+    summary: "Enrolment, fees, timetables, attendance and reports, with separate views for admins, teachers and parents.",
+    overview:
+      "A Laravel REST API with a React and TypeScript frontend. It covers enrolment, fee collection, timetabling, attendance and academic reports, with a dashboard for each role.",
+    challenge:
+      "A relational schema for students, teachers, classes, grades and fee payments that keeps queries fast as the school grows.",
+    approach:
+      "Indexed relational tables, Laravel Sanctum token authentication, and React Query on the frontend to keep the dashboard responsive.",
+    highlights: [
+      "Core API and MySQL schema complete, documented in Postman",
+      "Role-based access with Laravel Sanctum",
+      "Fee and attendance charts with Recharts",
+    ],
+    stack: ["Laravel", "React", "TypeScript", "MySQL", "Sanctum", "Recharts"],
+    status: "In progress",
+    image: "/school_management.png",
+  },
+  {
+    slug: "food",
+    title: "Food Delivery System",
+    year: "2024",
+    role: "Team lead",
+    kind: "Product",
+    summary: "Ordering, restaurant management, payments and live order tracking.",
+    overview:
+      "A food ordering and delivery platform covering everything from the customer's order to the rider's route. I lead the team building it.",
+    challenge:
+      "Coordinating live GPS tracking, orders, payments and vendor inventory without the customer feeling any of the complexity.",
+    approach:
+      "Separate services for orders, payments and tracking, with a PHP vendor portal deployed on cPanel.",
+    highlights: [
+      "Live order tracking",
+      "Vendor portal and inventory management",
+      "M-Pesa and Paystack checkout",
+    ],
+    stack: ["React", "Flask", "SQLAlchemy", "PHP", "M-Pesa API", "Paystack"],
+    status: "In progress",
+    image: "/food_delivery_system.png",
+    live: "https://castino.netlify.app",
+    code: "https://github.com/JBcollo1/flutter-food-fusion",
+  },
+  {
+    slug: "chama",
+    title: "Chama Web3 Platform",
+    year: "2025",
+    role: "Full-stack blockchain developer",
+    kind: "Product",
+    summary: "Community savings groups (chamas) run on smart contracts, so every contribution is on the record.",
+    overview:
+      "A decentralised app for chamas. Members contribute ERC-20 tokens governed by smart contracts on Avalanche, so the group's money is transparent and payouts are automatic.",
+    challenge:
+      "Secure contributions and withdrawals that still feel simple to people used to paper records and WhatsApp groups.",
+    approach:
+      "Solidity contracts tested with Hardhat on Avalanche C-Chain, a FastAPI backend and a React frontend.",
+    highlights: [
+      "Smart contracts in Solidity, tested with Hardhat",
+      "Token-based contributions for transparent records",
+      "React frontend, FastAPI backend",
+    ],
+    stack: ["React", "Solidity", "Web3.js", "FastAPI", "Avalanche"],
+    status: "In progress",
+    image: "/Chama.png",
+  },
+  {
+    slug: "aceoffades",
+    title: "Ace of Fades Barber Shop",
+    year: "2024",
+    role: "Full-stack developer",
+    kind: "Client",
+    summary: "A barber shop site with online booking, a service menu and a gallery of cuts.",
+    overview:
+      "A website for a barber shop where customers can see services and prices, browse past work and book a slot online.",
+    challenge: "A booking system that fits how the shop already schedules its barbers.",
+    approach:
+      "A custom Laravel booking backend matched to the shop's workflow, which cut booking conflicts by 80%.",
+    highlights: [
+      "Online booking, replacing most phone bookings",
+      "Services with prices and durations",
+      "Before-and-after gallery",
+    ],
+    stack: ["Laravel", "PHP", "JavaScript", "CSS"],
+    status: "Live",
+    image: "/Ace_of_fade.png",
+    live: "https://aceoffades.africa/",
+  },
+  {
+    slug: "lumelink",
+    title: "LumeLink Technologies",
+    year: "2024",
+    role: "Lead developer",
+    kind: "Client",
+    summary: "A company site for a technology firm, with map integration and light and dark modes.",
+    overview:
+      "A professional website for LumeLink Technologies that presents their services, with interactive maps and a dark mode.",
+    challenge: "Map integrations are heavy; the site still had to load fast on any device.",
+    approach: "Code splitting, lazy-loaded components and optimised images, for a 97/100 PageSpeed score.",
+    highlights: [
+      "Delivered 10 days ahead of schedule",
+      "Reusable component library",
+      "Animations with Framer Motion",
+    ],
+    stack: ["React", "Vite", "Tailwind CSS"],
+    status: "Live",
+    image: "/lumelink.png",
+    live: "https://lumelink.netlify.app/",
+  },
+  {
+    slug: "galana",
+    title: "Galana",
+    year: "2024",
+    role: "Frontend developer",
+    kind: "Client",
+    summary: "A responsive landing page presenting Galana's services and past work.",
+    overview: "A landing page for Galana that shows their services and portfolio and works well on every screen size.",
+    challenge: "A visually rich page that still loads quickly on mobile data.",
+    approach: "Responsive layouts and optimised asset loading, for a 95+ PageSpeed score.",
+    highlights: ["95+ Google PageSpeed score", "Scroll animations", "Fully responsive"],
+    stack: ["React", "JavaScript", "CSS"],
+    status: "Live",
+    image: "/galana.png",
+    live: "https://galana.netlify.app/",
+  },
+];
+
+export type Job = {
+  title: string;
+  company: string;
+  start: string;
+  end: string;
+  points: string[];
+};
+
+export const experience: Job[] = [
+  {
+    title: "Independent contractor, programmer",
+    company: "Twinfusion Limited",
+    start: "May 2025",
+    end: "Jul 2025",
+    points: [
+      "Built API integrations and custom applications, including PerfexCRM solutions",
+      "Delivered websites, mobile apps and IT support for the company's clients",
+      "Handled change requests on university project implementations",
+      "Provided first-line support with a 24-hour response commitment",
+    ],
+  },
+  {
+    title: "Full-stack developer",
+    company: "Freelance",
+    start: "Feb 2024",
+    end: "Now",
+    points: [
+      "Designed and built web apps for 20+ clients across different industries",
+      "Built custom CMSs, online shops and data dashboards",
+      "Cut load times by an average of 45% through performance work",
+    ],
+  },
+  {
+    title: "Software engineering intern",
+    company: "Koduor and Company Ltd",
+    start: "May 2024",
+    end: "Aug 2024",
+    points: [
+      "Built components for a freelancer mobile platform with 5,000+ users",
+      "Contributed to an internal ERP for resource planning",
+      "Implemented core features of an internal ticketing tool",
+    ],
+  },
+  {
+    title: "Software engineering intern",
+    company: "CyberTap",
+    start: "Jan 2024",
+    end: "Mar 2024",
+    points: [
+      "Built a secure authentication system",
+      "Developed APIs serving 50,000+ requests a day",
+      "Raised backend test coverage from 60% to 90% with Pytest",
+    ],
+  },
+];
+
+export const certifications = [
+  { title: "Software Engineering", issuer: "Moringa School", year: "2024" },
+  { title: "Certified Full Stack Developer Curriculum", issuer: "freeCodeCamp", year: "2025" },
+  { title: "Backend Development and APIs", issuer: "freeCodeCamp", year: "2024" },
+  { title: "Relational Database", issuer: "freeCodeCamp", year: "2024" },
+  { title: "PHP and cPanel Deployment", issuer: "Coursera", year: "2024" },
+  { title: "TypeScript Fundamentals", issuer: "freeCodeCamp", year: "2023" },
+];
+
+export const skills: { group: string; items: string[] }[] = [
+  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML and CSS", "Vite"] },
+  { group: "Backend", items: ["Laravel", "PHP", "Python", "Flask", "FastAPI", "Node.js", "REST APIs"] },
+  { group: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "Supabase", "SQLAlchemy"] },
+  { group: "Payments", items: ["M-Pesa Daraja", "Paystack"] },
+  { group: "Tools", items: ["Git and GitHub", "Docker", "Postman", "cPanel", "Netlify"] },
+];
