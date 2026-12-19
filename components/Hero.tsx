@@ -1,4 +1,4 @@
-import { caseStudies, person, projects } from "@/content/site";
+import { caseStudies, coreStack, person, projects } from "@/content/site";
 
 // The hero is the surveyed terrain itself: three pins, each opening a case study.
 const pins = [
@@ -28,12 +28,25 @@ export default function Hero() {
       </div>
       <div className="hero-foot">
         <div className="hero-intro">
+          <p className="hero-avail">
+            <span className="hero-dot" aria-hidden="true" />
+            Available for freelance work
+          </p>
           <h1 id="hero-title">Daniel Kemboi, full-stack developer in Nairobi.</h1>
           <p>{person.intro}</p>
+          <p className="hero-stack">
+            <span className="sr-only">Core stack: </span>
+            {coreStack.join(", ")}
+          </p>
         </div>
-        <a className="hero-scroll" href="#work">
-          See my work
-        </a>
+        <div className="hero-actions">
+          <a className="btn btn-solid" href="#work">
+            View my work
+          </a>
+          <a className="btn" href={person.cv} download>
+            Download CV
+          </a>
+        </div>
       </div>
     </section>
   );

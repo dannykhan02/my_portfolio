@@ -4,11 +4,13 @@ import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import Chapter from "./Chapter";
 import CaseStudy from "./CaseStudy";
-import { caseStudies, projects, selectedWork } from "@/content/site";
+import { caseStudies, projects, selectedWork, stackIcons, type Project } from "@/content/site";
 
 export default function Work() {
   const list = selectedWork.map((slug) => projects.find((p) => p.slug === slug)!);
-  const [slug, setSlug] = useState(list[0].slug);
+  const featured = list.filter((p) => caseStudies[p.slug]);
+  const more = list.filter((p) => !caseStudies[p.slug]);
+  const [slug, setSlug] = useState(featured[0].slug);
 
   const open = (next: string) => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -41,59 +43,87 @@ export default function Work() {
       title="Work"
       intro={<p>A few things I&apos;ve worked on recently. The first three have a closer look.</p>}
     >
-      <Index list={list} current={slug} onOpen={open} />
+      <ul className="cards cards-featured" role="list">
+        {featured.map((p) => (
+          <li key={p.slug}>
+            <ProjectCard project={p} size="large" onCase={() => open(p.slug)} current={slug === p.slug} />
+          </li>
+        ))}
+      </ul>
       <CaseStudy key={slug} slug={slug} />
+      <h3 className="cards-more-title">More projects</h3>
+      <ul className="cards cards-more" role="list">
+        {more.map((p) => (
+          <li key={p.slug}>
+            <ProjectCard project={p} size="small" />
+          </li>
+        ))}
+      </ul>
     </Chapter>
   );
 }
 
-function Index({
-  list,
+function ProjectCard({
+  project: p,
+  size,
+  onCase,
   current,
-  onOpen,
 }: {
-  list: typeof projects;
-  current: string;
-  onOpen: (slug: string) => void;
+  project: Project;
+  size: "large" | "small";
+  onCase?: () => void;
+  current?: boolean;
 }) {
+  const headingId = `card-${p.slug}`;
   return (
-    <ul className="index" role="list">
-      {list.map((p) => {
-        const hasCase = Boolean(caseStudies[p.slug]);
-        const inner = (
-          <>
-            <span className="index-frame" aria-hidden="true">
-              <img src={p.image} alt="" loading="lazy" width={160} height={100} />
-            </span>
-            <span className="index-main">
-              <span className="index-title">{p.title}</span>
-              <span className="index-sum">{p.summary}</span>
-            </span>
-            <span className="index-meta">
-              <span>{p.role}</span>
-              <span>{p.year}</span>
-            </span>
-            <span className="index-status" data-status={p.status}>
-              {p.status}
-            </span>
-            <span className="index-action">{hasCase ? "Case study" : "Live site"}</span>
-          </>
-        );
-        return (
-          <li key={p.slug} className="index-row" data-current={hasCase && current === p.slug}>
-            {hasCase ? (
-              <button type="button" onClick={() => onOpen(p.slug)} aria-controls="case-study" aria-pressed={current === p.slug}>
-                {inner}
-              </button>
-            ) : (
-              <a href={p.live} target="_blank" rel="noopener noreferrer">
-                {inner}
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            )}
-          </li>
-        );
-      })}
-    </ul>
+    <article className={`card card-${size} reveal`} aria-labelledby={headingId} data-current={current}>
+      <div className="card-shot glass-frame">
+        <img src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" width={1152} height={720} />
+      </div>
+      <div className="card-body">
+        <div className="card-top">
+          <h3 id={headingId}>{p.title}</h3>
+          <span className="index-status" data-status={p.status}>
+            {p.status}
+          </span>
+        </div>
+        <p className="card-sum">{p.summary}</p>
+        <dl className="card-meta">
+          <div>
+            <dt>Role</dt>
+            <dd>{p.role}</dd>
+          </div>
+          <div>
+            <dt>Year</dt>
+            <dd>{p.year}</dd>
+          </div>
+        </dl>
+        <ul className="card-stack" aria-label="Built with">
+          {p.stack.slice(0, size === "large" ? 6 : 4).map((name) => (
+            <li key={name}>
+              {stackIcons[name] && <img src={stackIcons[name]} alt="" width={16} height={16} loading="lazy" />}
+              {name}
+            </li>
+          ))}
+        </ul>
+        <div className="card-actions">
+          {onCase && (
+            <button type="button" className="btn btn-solid" onClick={onCase} aria-controls="case-study" aria-pressed={current}>
+              {current ? "Showing case study" : "Case study"}
+            </button>
+          )}
+          {p.live && (
+            <a className="btn" href={p.live} target="_blank" rel="noopener noreferrer">
+              Live site<span className="sr-only"> for {p.title} (opens in a new tab)</span>
+            </a>
+          )}
+          {p.code && !onCase && (
+            <a className="btn" href={p.code} target="_blank" rel="noopener noreferrer">
+              Code<span className="sr-only"> for {p.title} (opens in a new tab)</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
   );
 }

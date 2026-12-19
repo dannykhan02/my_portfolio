@@ -6,6 +6,7 @@ import { person } from "@/content/site";
 
 const links = [
   { href: "#work", label: "Work" },
+  { href: "#skills", label: "Skills" },
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
