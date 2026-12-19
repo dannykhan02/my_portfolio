@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { caseStudies, projects, stackIcons } from "@/content/site";
 
 // The infographic: glassy terrain with hotspots, a floating card on the open point,
@@ -11,7 +10,6 @@ export default function CaseStudy({ slug }: { slug: string }) {
   const caseStudy = caseStudies[slug];
   const [active, setActive] = useState(0);
   const [cardOpen, setCardOpen] = useState(true);
-  const reduce = useReducedMotion();
   const point = caseStudy.points[active];
 
   // Fixed pseudo-random dots for the scatter grid, so server and browser render the same thing.
@@ -50,17 +48,12 @@ export default function CaseStudy({ slug }: { slug: string }) {
           </button>
         ))}
 
-        <AnimatePresence mode="wait">
-          {cardOpen && (
-            <motion.div
+        {cardOpen && (
+            <div
               key={point.id}
               className="cs-card"
               style={{ left: `calc(${point.x}% + 2.25rem)`, top: `calc(${point.y}% - 1.25rem)` }}
               data-flip={point.x > 60}
-              initial={reduce ? false : { opacity: 0, y: 8, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={reduce ? undefined : { opacity: 0, y: 4 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="cs-card-head">
                 <span>{point.id}</span>
@@ -78,9 +71,8 @@ export default function CaseStudy({ slug }: { slug: string }) {
                   {project.status} <Pips n={3} />
                 </span>
               </div>
-            </motion.div>
+            </div>
           )}
-        </AnimatePresence>
       </div>
 
       <aside className="cs-panel" aria-live="polite">
@@ -88,14 +80,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
           <span>Point {point.id}</span>
           <span>{project.title}</span>
         </div>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={point.id}
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={reduce ? undefined : { opacity: 0 }}
-            transition={{ duration: 0.2 }}
-          >
+          <div key={point.id} className="cs-fade">
             <div className="cs-block">
               <h3>{point.title}</h3>
               <p>{point.body}</p>
@@ -111,8 +96,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
                 <strong>{point.metric}</strong>
               </div>
             </div>
-          </motion.div>
-        </AnimatePresence>
+          </div>
 
         <div className="cs-block">
           <div className="cs-row cs-right">

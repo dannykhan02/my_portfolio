@@ -1042,13 +1042,32 @@ p {
   animation-duration: 350ms;
 }
 
-/* 4. The hotspot card is animated in CaseStudy.tsx */
+/* 4. Hotspot card eases in when a point opens; panel text cross-fades */
+.cs-card {
+  animation: card-in 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+.cs-fade {
+  animation: fade-in 200ms ease;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .hero-word::after {
     display: none;
   }
-  .menu[open] {
+  .menu[open],
+  .cs-card,
+  .cs-fade {
     animation: none;
   }
   .index-frame img,
