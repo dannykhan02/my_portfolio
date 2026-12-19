@@ -12,7 +12,7 @@ const iso = (s: string) => {
 
 export default function About() {
   return (
-    <Chapter id="about" num={4} title="About" intro={about.map((p) => <p key={p.slice(0, 16)}>{p}</p>)}>
+    <Chapter id="about" num={3} title="About" intro={about.map((p) => <p key={p.slice(0, 16)}>{p}</p>)}>
       <div className="about">
         <AtWork />
         <div>

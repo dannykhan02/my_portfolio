@@ -2,7 +2,6 @@ import TopBar from "@/components/TopBar";
 import Hero from "@/components/Hero";
 import Work from "@/components/Work";
 import About from "@/components/About";
-import Skills from "@/components/Skills";
 import { person } from "@/content/site";
 
 export default function Home() {
@@ -15,7 +14,6 @@ export default function Home() {
       <main>
         <Hero />
         <Work />
-        <Skills />
         <About />
       </main>
       <footer className="footer" id="contact" aria-labelledby="contact-title">

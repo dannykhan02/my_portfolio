@@ -353,17 +353,13 @@ export const certifications = [
   { title: "TypeScript Fundamentals", issuer: "freeCodeCamp", year: "2023" },
 ];
 
-// Grouped skills for the Skills section. Only tools already listed on the old site or used in the projects above.
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Frontend development", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML", "CSS", "Vite"] },
-  { group: "Backend development", items: ["Laravel", "PHP", "Python", "Flask", "FastAPI", "Node.js"] },
-  { group: "Databases", items: ["PostgreSQL", "pgvector", "MySQL", "MongoDB", "Supabase", "Redis"] },
-  { group: "APIs and integrations", items: ["REST APIs", "M-Pesa Daraja", "Paystack", "Claude API", "WebSockets"] },
-  { group: "Tools and deployment", items: ["Git and GitHub", "Docker", "Postman", "Railway", "Netlify", "cPanel"] },
+  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML and CSS", "Vite"] },
+  { group: "Backend", items: ["Laravel", "PHP", "Python", "Flask", "FastAPI", "Node.js", "REST APIs"] },
+  { group: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "Supabase", "SQLAlchemy"] },
+  { group: "Payments", items: ["M-Pesa Daraja", "Paystack"] },
+  { group: "Tools", items: ["Git and GitHub", "Docker", "Postman", "cPanel", "Netlify"] },
 ];
-
-// Core stack shown in the hero.
-export const coreStack = ["React", "TypeScript", "Laravel", "Python", "PostgreSQL"];
 
 // Projects shown in the Work index, in order. Those with a case study open into one.
 export const selectedWork = ["docintel", "kibo", "hostels", "ticketing", "aceoffades"];
@@ -411,12 +407,6 @@ export const stackIcons: Record<string, string> = {
   PHP: "/php.png",
   Python: "/python.png",
   Vite: "/vite.png",
-  HTML: "/Html.png",
-  MongoDB: "/mongodb.png",
-  Supabase: "/supabase.png",
-  "Git and GitHub": "/github.png",
-  Postman: "/postman.png",
-  "REST APIs": "/restful-api.png",
   "Node.js": "/Node.png",
   Docker: "/docker.png",
   CSS: "/Css.png",
