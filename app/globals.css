@@ -1104,7 +1104,8 @@ p {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .aw-arm,
+  .aw-arm.front,
+  .aw-arm.back,
   .aw-head,
   .aw-eye,
   .aw-line,
