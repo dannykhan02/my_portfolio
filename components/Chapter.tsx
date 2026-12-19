@@ -1,20 +1,18 @@
 import type { ReactNode } from "react";
 
 // One numbered chapter, built like the reference's Gear / Software blocks:
-// a hairline with a number pill, a huge thin title, a small label on the left, intro text on the right,
+// a hairline with a number pill, the title on the left and intro text on the right,
 // then any full-width content underneath.
 export default function Chapter({
   id,
   num,
   title,
-  label,
   intro,
   children,
 }: {
   id: string;
   num: number;
   title: string;
-  label: string;
   intro: ReactNode;
   children?: ReactNode;
 }) {
@@ -26,11 +24,10 @@ export default function Chapter({
           {num}
         </span>
       </div>
-      <h2 className="chapter-title" id={`${id}-title`}>
-        {title}
-      </h2>
       <div className="chapter-body">
-        <p className="label">{label}</p>
+        <h2 className="chapter-title" id={`${id}-title`}>
+          {title}
+        </h2>
         <div className="chapter-text">{intro}</div>
       </div>
       {children}

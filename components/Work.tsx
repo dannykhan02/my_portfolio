@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import Chapter from "./Chapter";
 import CaseStudy from "./CaseStudy";
@@ -22,12 +22,23 @@ export default function Work() {
     document.getElementById("case-study")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
 
+  // Hero pins link to #case-<slug>; open that case study when the hash changes.
+  useEffect(() => {
+    const fromHash = () => {
+      const m = window.location.hash.match(/^#case-(.+)$/);
+      if (m && caseStudies[m[1]]) open(m[1]);
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <Chapter
       id="work"
       num={2}
       title="Work"
-      label="Selected projects"
       intro={<p>Systems that take payments, sell tickets and manage bookings. Three of them open into a closer look.</p>}
     >
       <Index list={list} current={slug} onOpen={open} />

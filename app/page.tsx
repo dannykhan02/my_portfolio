@@ -1,6 +1,5 @@
 import TopBar from "@/components/TopBar";
 import Hero from "@/components/Hero";
-import Statement from "@/components/Statement";
 import Work from "@/components/Work";
 import About from "@/components/About";
 import { person } from "@/content/site";
@@ -14,7 +13,6 @@ export default function Home() {
       <TopBar />
       <main>
         <Hero />
-        <Statement />
         <Work />
         <About />
       </main>
