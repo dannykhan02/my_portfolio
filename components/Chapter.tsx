@@ -19,15 +19,25 @@ export default function Chapter({
   return (
     <section className="chapter" id={id} aria-labelledby={`${id}-title`}>
       <div className="chapter-rule" />
-      <div className="chapter-body">
-        <div className="chapter-left">
+      {aside ? (
+        // With an illustration: title and text on the left, picture on the right
+        <div className="chapter-body has-aside">
+          <div className="chapter-left">
+            <h2 className="chapter-title" id={`${id}-title`}>
+              {title}
+            </h2>
+            <div className="chapter-text">{intro}</div>
+          </div>
+          <div className="chapter-aside">{aside}</div>
+        </div>
+      ) : (
+        <div className="chapter-body">
           <h2 className="chapter-title" id={`${id}-title`}>
             {title}
           </h2>
-          {aside}
+          <div className="chapter-text">{intro}</div>
         </div>
-        <div className="chapter-text">{intro}</div>
-      </div>
+      )}
       {children}
     </section>
   );

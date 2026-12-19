@@ -1621,12 +1621,58 @@ p {
   }
 }
 
-/* About: the intro row carries the typing illustration under the title */
+/* About: title and text on the left, the typing illustration on the right */
 .chapter-left {
   display: grid;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
   align-content: start;
 }
-.chapter-left .atwork {
-  max-width: 380px;
+.chapter-body.has-aside {
+  align-items: center;
+}
+.chapter-aside {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.chapter-aside .atwork {
+  width: 100%;
+  max-width: 400px;
+}
+@media (max-width: 760px) {
+  .chapter-aside {
+    justify-content: flex-start;
+  }
+  .chapter-aside .atwork {
+    max-width: 360px;
+  }
+}
+
+/* ---------- Accessibility polish ---------- */
+/* Focus rings that stay visible on the dark slate surfaces */
+.cs-card :focus-visible,
+.cs-panel :focus-visible,
+.map-card :focus-visible {
+  outline-color: var(--mint);
+}
+.skip:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+/* Touch targets: at least 32px for small icon buttons, 24px+ for text links */
+.cs-card-head button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.45rem -0.55rem -0.45rem 0;
+  font-size: 1.15rem;
+  border-radius: 50%;
+}
+.cs-card-head button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.footer-legal a {
+  display: inline-block;
+  padding: 0.35rem 0;
 }
