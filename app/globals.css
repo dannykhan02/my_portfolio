@@ -1628,18 +1628,27 @@ p {
   align-content: start;
 }
 .chapter-body.has-aside {
+  /* text and picture sit as one pair instead of pinned to opposite edges */
+  /* same columns as the row below, so the picture lines up with Experience */
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  column-gap: clamp(2rem, 6vw, 5rem);
   align-items: center;
+}
+.chapter-body.has-aside .chapter-text {
+  max-width: 40ch;
 }
 .chapter-aside {
   display: flex;
-  justify-content: flex-end;
   min-width: 0;
 }
 .chapter-aside .atwork {
   width: 100%;
-  max-width: 400px;
+  max-width: 480px;
 }
 @media (max-width: 760px) {
+  .chapter-body.has-aside {
+    grid-template-columns: 1fr;
+  }
   .chapter-aside {
     justify-content: flex-start;
   }
