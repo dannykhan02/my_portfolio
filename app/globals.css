@@ -946,7 +946,7 @@ p {
 .index-row > a {
   width: 100%;
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 2.4fr) minmax(0, 1.2fr) 6.5rem 7rem;
+  grid-template-columns: clamp(9rem, 14vw, 12.5rem) minmax(0, 2.4fr) minmax(0, 1.2fr) 6.5rem 7rem;
   gap: clamp(1rem, 2.5vw, 2rem);
   align-items: center;
   padding: 1rem 0;
@@ -969,17 +969,23 @@ p {
 }
 .index-frame img {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top;
   border-radius: 1px;
-  filter: grayscale(0.85) contrast(0.95);
-  transition: filter 300ms ease;
+  /* full colour always: touch screens have no hover to reveal it */
+  transition: transform 400ms ease;
+}
+.index-frame {
+  overflow: hidden;
 }
 .index-row > *:hover .index-frame img,
-.index-row > *:focus-visible .index-frame img,
-.index-row[data-current="true"] .index-frame img {
-  filter: none;
+.index-row > *:focus-visible .index-frame img {
+  transform: scale(1.04);
+}
+.index-row[data-current="true"] .index-frame {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 0 2px var(--ink);
 }
 .index-main {
   display: grid;
@@ -1029,7 +1035,7 @@ p {
 @media (max-width: 900px) {
   .index-row > button,
   .index-row > a {
-    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+    grid-template-columns: 10rem minmax(0, 1fr) auto;
     grid-template-areas:
       "frame main status"
       "frame meta action";
@@ -1041,6 +1047,31 @@ p {
   .index-status { grid-area: status; justify-self: end; }
   .index-action { grid-area: action; }
   .index-sum { display: none; }
+}
+/* Phones: each project becomes a card with a full-width screenshot on top */
+@media (max-width: 600px) {
+  .index-row > button,
+  .index-row > a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "frame frame"
+      "main status"
+      "meta action";
+    padding: 1.25rem 0 1.4rem;
+    row-gap: 0.6rem;
+  }
+  .index-frame img {
+    aspect-ratio: 16 / 9;
+  }
+  .index-sum {
+    display: block;
+  }
+  .index-status {
+    align-self: start;
+  }
+  .index-action {
+    background-size: 100% 1px;
+  }
 }
 
 /* Built with: your icon collection, quiet until focused */
@@ -1196,6 +1227,8 @@ p {
     animation: none;
   }
   .index-frame img,
+  .index-row > *:hover .index-frame img,
+  .index-row > *:focus-visible .index-frame img,
   .built img,
   .index-action {
     transition: none;
@@ -1684,4 +1717,10 @@ p {
 .footer-legal a {
   display: inline-block;
   padding: 0.35rem 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .index-row > *:hover .index-frame img,
+  .index-row > *:focus-visible .index-frame img {
+    transform: none;
+  }
 }

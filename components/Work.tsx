@@ -62,7 +62,7 @@ function Index({
         const inner = (
           <>
             <span className="index-frame" aria-hidden="true">
-              <img src={p.image} alt="" loading="lazy" width={160} height={100} />
+              <img src={p.image} alt="" loading="lazy" width={640} height={400} />
             </span>
             <span className="index-main">
               <span className="index-title">{p.title}</span>
