@@ -7,20 +7,25 @@ export default function Chapter({
   id,
   title,
   intro,
+  aside,
   children,
 }: {
   id: string;
   title: string;
   intro: ReactNode;
+  aside?: ReactNode;
   children?: ReactNode;
 }) {
   return (
     <section className="chapter" id={id} aria-labelledby={`${id}-title`}>
       <div className="chapter-rule" />
       <div className="chapter-body">
-        <h2 className="chapter-title" id={`${id}-title`}>
-          {title}
-        </h2>
+        <div className="chapter-left">
+          <h2 className="chapter-title" id={`${id}-title`}>
+            {title}
+          </h2>
+          {aside}
+        </div>
         <div className="chapter-text">{intro}</div>
       </div>
       {children}

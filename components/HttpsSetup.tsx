@@ -4,13 +4,6 @@ import { useEffect, useRef } from "react";
 
 // How HTTPS works, shown on a desk setup: DNS lookup, TLS handshake, then an encrypted request and response.
 // Built from SVG with SMIL timing (14s loop). For reduced motion it rests on the finished, encrypted frame.
-const steps = [
-  { title: "Type the address", body: "You type the site's address and press Enter." },
-  { title: "Find the server", body: "DNS turns docintel.co.ke into the server's IP address." },
-  { title: "Handshake", body: "Browser and server say hello, the certificate is checked, and both agree on keys." },
-  { title: "Encrypted request", body: "The browser asks for the page. Only the server can read it." },
-  { title: "Encrypted response", body: "The server answers 200 OK and the page appears." },
-];
 
 export default function HttpsSetup() {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -198,16 +191,6 @@ export default function HttpsSetup() {
 <g opacity="0" transform="translate(344.4 241)"><rect width="111.2" height="18" rx="3" fill="#2e7566"/><text x="55.6" y="12.5" textAnchor="middle" className="hs-chip" fill="#fbfcfc">200 OK (encrypted)</text>
   <animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7286;0.7393;0.8071;0.8179;1"/></g>
       </svg>
-      <figcaption>
-        <ol className="hs-steps">
-          {steps.map((s) => (
-            <li key={s.title}>
-              <strong>{s.title}</strong>
-              <span>{s.body}</span>
-            </li>
-          ))}
-        </ol>
-      </figcaption>
     </figure>
   );
 }

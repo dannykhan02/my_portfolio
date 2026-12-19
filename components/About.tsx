@@ -1,4 +1,5 @@
 import Chapter from "./Chapter";
+import AtWork from "./AtWork";
 import HttpsSetup from "./HttpsSetup";
 import { about, certifications, experience } from "@/content/site";
 
@@ -12,7 +13,7 @@ const iso = (s: string) => {
 
 export default function About() {
   return (
-    <Chapter id="about" title="About" intro={about.map((p) => <p key={p.slice(0, 16)}>{p}</p>)}>
+    <Chapter id="about" title="About" aside={<AtWork />} intro={about.map((p) => <p key={p.slice(0, 16)}>{p}</p>)}>
       <div className="about">
         <HttpsSetup />
         <div>
