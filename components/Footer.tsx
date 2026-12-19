@@ -42,57 +42,48 @@ const groups: { title: string; items: Item[] }[] = [
   },
 ];
 
-// The footer sits on the same glass terrain as the hero, so the page ends where it began.
+const links = groups.flatMap((g) => g.items);
+
+// A compact footer resting on the same glass terrain as the hero, so the page ends where it began.
 export default function Footer() {
   return (
     <footer className="footer" id="contact" aria-labelledby="contact-title">
-      <div className="footer-ground" aria-hidden="true" />
       <div className="footer-inner">
         <div className="footer-top">
-          <h2 id="contact-title">Want to work together?</h2>
-          <div className="footer-cta">
+          <div>
+            <h2 id="contact-title">Want to work together?</h2>
             <p>Send a note about a project or a role. I usually reply within a day.</p>
-            <a className="footer-btn" href={`mailto:${person.email}?subject=${encodeURIComponent("Hello")}`}>
-              <IconMail size={20} stroke={1.6} aria-hidden />
-              Email me
-            </a>
           </div>
+          <a className="footer-btn" href={`mailto:${person.email}?subject=${encodeURIComponent("Hello")}`}>
+            <IconMail size={20} stroke={1.6} aria-hidden />
+            Email me
+          </a>
         </div>
 
-        <div className="footer-cols">
-          {groups.map((g) => (
-            <nav key={g.title} aria-labelledby={`f-${g.title}`}>
-              <h3 className="footer-h" id={`f-${g.title}`}>
-                {g.title}
-              </h3>
-              <ul role="list">
-                {g.items.map(({ label, value, href, Icon, external, download }) => (
-                  <li key={label}>
-                    <a
-                      className="footer-link"
-                      href={href}
-                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      {...(download ? { download: true } : {})}
-                    >
-                      <span className="footer-icon">
-                        <Icon size={20} stroke={1.6} aria-hidden />
-                      </span>
-                      <span className="footer-text">
-                        <span className="footer-label">{label}</span>
-                        <span className="footer-value">{value}</span>
-                      </span>
-                      {external && <span className="sr-only"> (opens in a new tab)</span>}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
-        </div>
+        <nav aria-label="Contact and profiles">
+          <ul className="footer-links" role="list">
+            {links.map(({ label, value, href, Icon, external, download }) => (
+              <li key={label}>
+                <a
+                  className="footer-link"
+                  href={href}
+                  title={value}
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  {...(download ? { download: true } : {})}
+                >
+                  <span className="footer-icon">
+                    <Icon size={18} stroke={1.6} aria-hidden />
+                  </span>
+                  {label === "CV" ? "Download CV" : label}
+                  {external && <span className="sr-only"> (opens in a new tab)</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="footer-legal">
-          <span>&copy; {new Date().getFullYear()} {person.fullName}</span>
-          <span>{person.city}</span>
+          <span>&copy; {new Date().getFullYear()} {person.fullName}, {person.city}</span>
           <a href="#top">Back to top</a>
         </div>
       </div>
