@@ -1,0 +1,88 @@
+"use client";
+
+import { useState } from "react";
+import { flushSync } from "react-dom";
+import Chapter from "./Chapter";
+import CaseStudy from "./CaseStudy";
+import { caseStudies, projects, selectedWork } from "@/content/site";
+
+export default function Work() {
+  const list = selectedWork.map((slug) => projects.find((p) => p.slug === slug)!);
+  const [slug, setSlug] = useState(list[0].slug);
+
+  const open = (next: string) => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    // The case study morphs from one project to the next where the browser supports it.
+    if (doc.startViewTransition && !reduce && next !== slug) {
+      doc.startViewTransition(() => flushSync(() => setSlug(next)));
+    } else {
+      setSlug(next);
+    }
+    document.getElementById("case-study")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
+
+  return (
+    <Chapter
+      id="work"
+      num={2}
+      title="Work"
+      label="Selected projects"
+      intro={<p>Systems that take payments, sell tickets and manage bookings. Three of them open into a closer look.</p>}
+    >
+      <Index list={list} current={slug} onOpen={open} />
+      <CaseStudy key={slug} slug={slug} />
+    </Chapter>
+  );
+}
+
+function Index({
+  list,
+  current,
+  onOpen,
+}: {
+  list: typeof projects;
+  current: string;
+  onOpen: (slug: string) => void;
+}) {
+  return (
+    <ul className="index" role="list">
+      {list.map((p) => {
+        const hasCase = Boolean(caseStudies[p.slug]);
+        const inner = (
+          <>
+            <span className="index-frame" aria-hidden="true">
+              <img src={p.image} alt="" loading="lazy" width={160} height={100} />
+            </span>
+            <span className="index-main">
+              <span className="index-title">{p.title}</span>
+              <span className="index-sum">{p.summary}</span>
+            </span>
+            <span className="index-meta">
+              <span>{p.role}</span>
+              <span>{p.year}</span>
+            </span>
+            <span className="index-status" data-status={p.status}>
+              {p.status}
+            </span>
+            <span className="index-action">{hasCase ? "Case study" : "Live site"}</span>
+          </>
+        );
+        return (
+          <li key={p.slug} className="index-row" data-current={hasCase && current === p.slug}>
+            {hasCase ? (
+              <button type="button" onClick={() => onOpen(p.slug)} aria-controls="case-study" aria-pressed={current === p.slug}>
+                {inner}
+              </button>
+            ) : (
+              <a href={p.live} target="_blank" rel="noopener noreferrer">
+                {inner}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

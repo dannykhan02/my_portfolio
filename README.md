@@ -2,8 +2,8 @@
 
 Personal portfolio built with Next.js (App Router), TypeScript and Motion.
 
-The hero is a split-flap departures board that flips in on load (and again on hover).
-Projects are listed like a departures board: each row opens into a short case study.
+Design: a light "inspection report" layout (paper, slate data panels, ice-mint highlights) with a generated glass terrain.
+Sections: Hero, Work (project index that opens into case-study infographics), About (profile, timeline, certifications), Contact.
 
 ## Run it
 
@@ -27,5 +27,7 @@ The site builds to static files (`output: "export"`), so it can go on Netlify, V
 
 ## Accessibility and motion
 
-- The board respects `prefers-reduced-motion` and shows the final text with no flipping.
-- Project rows are buttons with `aria-expanded`; everything works with the keyboard.
+- Four motions only: hero light sweep, scroll-driven word reveal, view transition between case studies, hotspot card.
+  All turn off under `prefers-reduced-motion`.
+- Native `<dialog>` menu, skip link, landmarks, one `h1`, 44px touch targets. axe reports no WCAG AA violations.
+- Case studies live in `caseStudies` in `content/site.ts`; terrain images are in `public/terrain-*.webp`.

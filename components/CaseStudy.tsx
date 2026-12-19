@@ -2,12 +2,13 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { caseStudy, projects } from "@/content/site";
+import { caseStudies, projects, stackIcons } from "@/content/site";
 
 // The infographic: glassy terrain with hotspots, a floating card on the open point,
 // and the slate data panel on the right, modelled on the reference's "Software" block.
-export default function CaseStudy() {
-  const project = projects.find((p) => p.slug === caseStudy.project)!;
+export default function CaseStudy({ slug }: { slug: string }) {
+  const project = projects.find((p) => p.slug === slug)!;
+  const caseStudy = caseStudies[slug];
   const [active, setActive] = useState(0);
   const [cardOpen, setCardOpen] = useState(true);
   const reduce = useReducedMotion();
@@ -31,9 +32,9 @@ export default function CaseStudy() {
   };
 
   return (
-    <div className="cs">
+    <div className="cs" id="case-study" aria-label={`Case study: ${project.title}`} role="region">
       <div className="cs-map">
-        <img className="cs-terrain" src="/terrain.webp" alt="" aria-hidden="true" />
+        <img className="cs-terrain" src={caseStudy.terrain} alt="" width={2000} height={1055} />
 
         {caseStudy.points.map((p, i) => (
           <button
@@ -139,16 +140,23 @@ export default function CaseStudy() {
               <i key={i} style={{ height: `${h}%`, animationDelay: `${(i % 7) * 0.18}s` }} data-hi={i % 4 === 1} />
             ))}
           </div>
-          <p className="cs-stack">{project.stack.join(", ")}</p>
+          <ul className="built">
+            {project.stack.map((name) => (
+              <li key={name}>
+                {stackIcons[name] && <img src={stackIcons[name]} alt="" width={18} height={18} loading="lazy" />}
+                {name}
+              </li>
+            ))}
+          </ul>
           <div className="cs-links">
             {project.live && (
               <a href={project.live} target="_blank" rel="noopener noreferrer">
-                Visit live site
+                Visit live site<span className="sr-only"> (opens in a new tab)</span>
               </a>
             )}
             {project.code && (
               <a href={project.code} target="_blank" rel="noopener noreferrer">
-                View code
+                View code<span className="sr-only"> (opens in a new tab)</span>
               </a>
             )}
           </div>

@@ -320,36 +320,50 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Tools", items: ["Git and GitHub", "Docker", "Postman", "cPanel", "Netlify"] },
 ];
 
-// Featured build for the case-study infographic. Each point is a hotspot on the terrain.
-export const caseStudy = {
-  project: "ticketing",
-  points: [
-    {
-      id: "01",
-      title: "Payment flow",
-      body: "Ticket buyers pay with M-Pesa, or by card through Paystack.",
-      metricLabel: "Payment providers",
-      metric: "2",
-      x: 22,
-      y: 26,
-    },
-    {
-      id: "02",
-      title: "Live notifications",
-      body: "Ticket updates reach users the moment they happen, pushed over WebSockets.",
-      metricLabel: "Updates",
-      metric: "Real-time",
-      x: 58,
-      y: 64,
-    },
-    {
-      id: "03",
-      title: "Reporting dashboard",
-      body: "Reports turn ticket history into business insight, and database indexing cut ticket resolution time by 40%.",
-      metricLabel: "Resolution time",
-      metric: "−40%",
-      x: 80,
-      y: 22,
-    },
-  ],
+// Projects shown in the Work index, in order. The first three open into case studies.
+export const selectedWork = ["ticketing", "hostels", "school", "magnet", "aceoffades"];
+
+type Point = { id: string; title: string; body: string; metricLabel: string; metric: string; x: number; y: number };
+
+// Case-study infographics. Each point is a hotspot on that project's terrain.
+// Every figure here comes from the project's own write-up above.
+export const caseStudies: Record<string, { terrain: string; points: Point[] }> = {
+  ticketing: {
+    terrain: "/terrain-ticketing.webp",
+    points: [
+      { id: "01", title: "Payment flow", body: "Ticket buyers pay with M-Pesa, or by card through Paystack.", metricLabel: "Payment providers", metric: "2", x: 22, y: 26 },
+      { id: "02", title: "Live notifications", body: "Ticket updates reach users the moment they happen, pushed over WebSockets.", metricLabel: "Updates", metric: "Real-time", x: 58, y: 64 },
+      { id: "03", title: "Reporting dashboard", body: "Reports turn ticket history into business insight, and database indexing cut ticket resolution time by 40%.", metricLabel: "Resolution time", metric: "\u221240%", x: 80, y: 22 },
+    ],
+  },
+  hostels: {
+    terrain: "/terrain-hostels.webp",
+    points: [
+      { id: "01", title: "Search and booking", body: "Students search for accommodation and book a room, with photos that load as they scroll.", metricLabel: "Page load time", metric: "\u221250%", x: 30, y: 58 },
+      { id: "02", title: "M-Pesa payments", body: "Bookings are paid through the M-Pesa API.", metricLabel: "Payments", metric: "M-Pesa", x: 66, y: 30 },
+      { id: "03", title: "Secure sign-in", body: "JWT sign-in with role-based access keeps student and admin areas apart.", metricLabel: "Access", metric: "Role-based", x: 84, y: 70 },
+    ],
+  },
+  school: {
+    terrain: "/terrain-school.webp",
+    points: [
+      { id: "01", title: "Enrolment and fees", body: "Student enrolment, fee collection and payment tracking in one Laravel API.", metricLabel: "API", metric: "Laravel", x: 24, y: 34 },
+      { id: "02", title: "Role-based dashboards", body: "Admins, teachers and parents each get their own dashboard, secured with Laravel Sanctum.", metricLabel: "Roles", metric: "3", x: 52, y: 70 },
+      { id: "03", title: "Attendance analytics", body: "Charts of attendance trends and fee collection, built with Recharts.", metricLabel: "Charts", metric: "Recharts", x: 78, y: 28 },
+    ],
+  },
+};
+
+// Your icon collection, matched to stack names. Items without an icon show as text only.
+export const stackIcons: Record<string, string> = {
+  React: "/React.png",
+  TypeScript: "/Typescript.png",
+  JavaScript: "/javascript.png",
+  Flask: "/flask.png",
+  PostgreSQL: "/postgresql.png",
+  MySQL: "/mysql.png",
+  Laravel: "/laravel.png",
+  PHP: "/php.png",
+  Python: "/python.png",
+  CSS: "/Css.png",
 };
