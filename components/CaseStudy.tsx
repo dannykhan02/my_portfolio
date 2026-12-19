@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { caseStudies, projects, stackIcons } from "@/content/site";
+import { caseStudies, projects } from "@/content/site";
+import TechIcon from "./TechIcon";
 
 // The infographic: glassy terrain with hotspots, a floating card on the open point,
 // and the slate data panel on the right, modelled on the reference's "Software" block.
@@ -127,7 +128,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
           <ul className="built">
             {project.stack.map((name) => (
               <li key={name}>
-                {stackIcons[name] && <img src={stackIcons[name]} alt="" width={18} height={18} loading="lazy" />}
+                <TechIcon name={name} />
                 {name}
               </li>
             ))}
