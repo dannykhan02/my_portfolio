@@ -26,7 +26,6 @@ export default function TopBar() {
       <a href="#top" className="bar-brand" aria-label={`${person.name}, back to top`}>
         <span className="bar-mark" aria-hidden="true">DK</span>
         <span className="bar-name">{person.name}</span>
-        <span className="bar-dot bar-hide-sm" aria-hidden="true" />
         <span className="bar-muted bar-hide-sm">Full-stack developer</span>
       </a>
       <span className="bar-muted bar-hide-sm">Available for freelance</span>
