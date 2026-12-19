@@ -9,7 +9,7 @@ export default function Hero() {
         <h1 className="sr-only">
           {person.name}, {person.role} in {person.city}
         </h1>
-        <div className="board">
+        <div className="board dark">
           <div className="board-meta">
             <NairobiClock />
             <span className="avail">Taking on freelance projects</span>

@@ -106,7 +106,7 @@ function Row({
             exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="dep-detail">
+            <div className="dep-detail dark">
               <div className="dep-shot">
                 <img src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" />
               </div>

@@ -99,7 +99,7 @@ export function Skills() {
 export function Contact() {
   const mail = `mailto:${person.email}?subject=${encodeURIComponent("Project enquiry")}`;
   return (
-    <section className="section contact" id="contact" aria-labelledby="contact-title">
+    <section className="section contact dark" id="contact" aria-labelledby="contact-title">
       <div className="wrap">
         <h2 id="contact-title">Have a project in mind?</h2>
         <p className="contact-lead">
@@ -128,7 +128,7 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="footer">
+    <footer className="footer dark">
       <div className="wrap footer-inner">
         <span>&copy; {new Date().getFullYear()} {person.fullName}</span>
         <a href="#top">Back to top</a>
