@@ -11,7 +11,6 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${person.name}, full-stack developer`,
     description: person.intro,
-    images: [person.photo],
     type: "website",
   },
 };

@@ -9,7 +9,6 @@ export const person = {
   whatsapp: "254746604602",
   whatsappDisplay: "+254 746 604 602",
   cv: "/Daniel-Kemboi-CV.docx",
-  photo: "/profile-picture.png",
   intro: "Lately I've been working on document AI, event ticketing and payments.",
   socials: [
     { label: "GitHub", handle: "dannykhan02", href: "https://github.com/dannykhan02" },

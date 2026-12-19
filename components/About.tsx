@@ -13,9 +13,17 @@ export default function About() {
   return (
     <Chapter id="about" num={3} title="About" intro={about.map((p) => <p key={p.slice(0, 16)}>{p}</p>)}>
       <div className="about">
-        <figure className="glass-frame about-photo">
-          <img src={person.photo} alt={`Portrait of ${person.name}`} width={592} height={592} loading="lazy" />
-          <figcaption className="label">{person.city}</figcaption>
+        {/* A small survey tile: the terrain being scanned, with a pin on Nairobi */}
+        <figure className="survey glass-frame">
+          <div className="survey-view" aria-hidden="true">
+            <img src="/terrain-c.webp" alt="" width={2000} height={1088} loading="lazy" />
+            <span className="survey-scan" />
+            <span className="survey-pin" />
+          </div>
+          <figcaption>
+            <span>Based in {person.city}</span>
+            <span className="survey-coords">1.29° S, 36.82° E</span>
+          </figcaption>
         </figure>
         <div>
           <h3 className="about-h">Experience</h3>
