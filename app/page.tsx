@@ -1,5 +1,6 @@
 import TopBar from "@/components/TopBar";
 import Chapter from "@/components/Chapter";
+import CaseStudy from "@/components/CaseStudy";
 import { person } from "@/content/site";
 
 export default function Home() {
@@ -56,9 +57,9 @@ export default function Home() {
           num={6}
           title="Case study"
           label="Featured build"
-          slot={<div className="slot dark">Brick: project screenshot with hotspots and the slate data panel</div>}
+          slot={<CaseStudy />}
         >
-          <p>A closer look at one build: what it does, how it&apos;s put together, and where it stands today.</p>
+          <p>A closer look at the Ticketing System I led. Open each point on the map to see how a part of it works.</p>
         </Chapter>
 
         {/* 7. Experience */}

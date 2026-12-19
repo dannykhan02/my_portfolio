@@ -345,3 +345,325 @@ p {
     scroll-behavior: auto;
   }
 }
+
+/* ---------- Case study infographic ---------- */
+.cs {
+  margin-top: clamp(3rem, 7vw, 5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(270px, 24vw, 340px);
+  min-height: 640px;
+}
+.cs-map {
+  position: relative;
+  overflow: hidden;
+  background: var(--mist);
+}
+.cs-terrain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cs-pin {
+  position: absolute;
+  translate: -50% -50%;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(36, 54, 64, 0.78);
+  color: var(--paper);
+  font: 300 1.2rem/1 var(--font-sans);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  transition: background 160ms, transform 160ms;
+}
+.cs-pin::after {
+  /* the thin stem dropping from each pin, like the reference */
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 4.5rem;
+  background: linear-gradient(rgba(36, 54, 64, 0.55), transparent);
+}
+.cs-pin:hover,
+.cs-pin[data-active="true"] {
+  background: var(--slate);
+}
+.cs-pin[data-active="true"] span {
+  rotate: 45deg;
+}
+.cs-pin span {
+  transition: rotate 200ms;
+}
+.cs-card {
+  position: absolute;
+  width: min(300px, 60%);
+  background: rgba(36, 54, 64, 0.94);
+  backdrop-filter: blur(8px);
+  color: var(--paper);
+  border-radius: 2px;
+  z-index: 2;
+}
+.cs-card[data-flip="true"] {
+  translate: calc(-100% - 4.5rem) 0;
+}
+.cs-card-head,
+.cs-card-foot,
+.cs-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font: 400 0.72rem/1.3 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cs-card-head {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--slate-line);
+}
+.cs-card-head button {
+  background: none;
+  border: 0;
+  color: var(--paper);
+  font-size: 1rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.cs-card-body {
+  padding: 1rem 0.9rem 1.1rem;
+}
+.cs-card-body h3,
+.cs-block h3 {
+  font: 400 1.05rem/1.3 var(--font-sans);
+  margin-bottom: 0.5rem;
+}
+.cs-card-body p,
+.cs-block p {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #c9d3d8;
+}
+.cs-card-foot {
+  padding: 0.65rem 0.9rem;
+  border-top: 1px solid var(--slate-line);
+}
+.pips {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+  margin-left: 0.35rem;
+}
+.pips i {
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.pips i[data-on="true"] {
+  background: var(--paper);
+}
+
+.cs-panel {
+  background: var(--slate);
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+}
+.cs-panel > div,
+.cs-block {
+  border-bottom: 1px solid var(--slate-line);
+}
+.cs-head {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--slate-line);
+}
+.cs-head span:last-child {
+  color: #8fa3ad;
+}
+.cs-block {
+  padding: 1rem;
+}
+.cs-big {
+  font: 300 2.2rem/1.1 var(--font-sans) !important;
+  color: var(--paper) !important;
+  letter-spacing: -0.02em;
+  margin: 0.4rem 0 0.9rem;
+}
+.cs-meter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0.6rem 0.7rem;
+  background:
+    repeating-linear-gradient(90deg, rgba(171, 229, 216, 0.07) 0 1px, transparent 1px 4px),
+    rgba(255, 255, 255, 0.04);
+  border-right: 3px solid var(--mint);
+}
+.cs-meter span {
+  font: 400 0.66rem/1.3 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8fa3ad;
+  align-self: flex-start;
+}
+.cs-meter strong {
+  font: 300 1.5rem/1 var(--font-sans);
+}
+.cs-right {
+  justify-content: flex-end;
+}
+.cs-tag {
+  color: var(--slate-deep);
+  background: var(--mint);
+  padding: 0.15rem 0.4rem;
+}
+.cs-scatter {
+  position: relative;
+  height: 150px;
+  margin: 0.6rem 0;
+  border: 1px solid var(--slate-line);
+  background-image:
+    linear-gradient(var(--slate-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--slate-line) 1px, transparent 1px);
+  background-size: 100% 25%, 12.5% 100%;
+  background-color: var(--slate-deep);
+}
+.cs-scatter i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(171, 229, 216, 0.6);
+  animation: twinkle 4s ease-in-out infinite;
+}
+.cs-scatter i[data-bright="true"] {
+  width: 3px;
+  height: 3px;
+  background: var(--mint);
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+.cs-area strong {
+  font: 300 1.35rem/1 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.cs-area span {
+  color: #8fa3ad;
+}
+.cs-mint {
+  color: var(--mint) !important;
+  justify-content: flex-start !important;
+}
+.cs-mint::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--mint);
+}
+.cs-bars {
+  height: 56px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  margin: 0.75rem 0;
+}
+.cs-bars i {
+  flex: 1;
+  background: #58666f;
+  transform-origin: bottom;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+.cs-bars i[data-hi="true"] {
+  background: var(--mint);
+}
+@keyframes pulse {
+  50% {
+    transform: scaleY(0.7);
+  }
+}
+.cs-stack {
+  font-size: 0.8rem !important;
+}
+.cs-links {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+.cs-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.45rem 0.75rem;
+  background: var(--paper);
+  color: var(--slate-deep);
+  border-radius: 2px;
+}
+.cs-links a + a {
+  background: transparent;
+  color: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--slate-line);
+}
+.cs-last {
+  border-bottom: 0;
+  margin-top: auto;
+}
+@media (max-width: 900px) {
+  .cs {
+    grid-template-columns: 1fr;
+  }
+  .cs-map {
+    height: 460px;
+  }
+  .cs-card {
+    display: none; /* the panel below shows the same details on small screens */
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-scatter i,
+  .cs-bars i {
+    animation: none;
+  }
+}
+
+/* ---------- Glass treatment for the hero word ---------- */
+.hero-panel {
+  position: relative;
+}
+.hero-panel::after {
+  /* the same glassy terrain rising into the bottom of the hero */
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 55%;
+  background: url("/terrain.webp") center 30% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  opacity: 0.9;
+  pointer-events: none;
+}
+.hero-word {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(
+    175deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.35) 38%,
+    rgba(214, 232, 234, 0.55) 62%,
+    rgba(255, 255, 255, 0.85) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.95);
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9)) drop-shadow(0 22px 30px rgba(36, 54, 64, 0.1));
+}

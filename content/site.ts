@@ -319,3 +319,37 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Payments", items: ["M-Pesa Daraja", "Paystack"] },
   { group: "Tools", items: ["Git and GitHub", "Docker", "Postman", "cPanel", "Netlify"] },
 ];
+
+// Featured build for the case-study infographic. Each point is a hotspot on the terrain.
+export const caseStudy = {
+  project: "ticketing",
+  points: [
+    {
+      id: "01",
+      title: "Payment flow",
+      body: "Ticket buyers pay with M-Pesa, or by card through Paystack.",
+      metricLabel: "Payment providers",
+      metric: "2",
+      x: 22,
+      y: 26,
+    },
+    {
+      id: "02",
+      title: "Live notifications",
+      body: "Ticket updates reach users the moment they happen, pushed over WebSockets.",
+      metricLabel: "Updates",
+      metric: "Real-time",
+      x: 58,
+      y: 64,
+    },
+    {
+      id: "03",
+      title: "Reporting dashboard",
+      body: "Reports turn ticket history into business insight, and database indexing cut ticket resolution time by 40%.",
+      metricLabel: "Resolution time",
+      metric: "−40%",
+      x: 80,
+      y: 22,
+    },
+  ],
+};
