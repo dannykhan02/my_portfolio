@@ -1,5 +1,6 @@
 import Chapter from "./Chapter";
-import { about, certifications, experience, person } from "@/content/site";
+import AtWork from "./AtWork";
+import { about, certifications, experience } from "@/content/site";
 
 // "May 2025" -> "2025-05" for the <time> element
 const iso = (s: string) => {
@@ -13,18 +14,7 @@ export default function About() {
   return (
     <Chapter id="about" num={3} title="About" intro={about.map((p) => <p key={p.slice(0, 16)}>{p}</p>)}>
       <div className="about">
-        {/* A small survey tile: the terrain being scanned, with a pin on Nairobi */}
-        <figure className="survey glass-frame">
-          <div className="survey-view" aria-hidden="true">
-            <img src="/terrain-c.webp" alt="" width={2000} height={1088} loading="lazy" />
-            <span className="survey-scan" />
-            <span className="survey-pin" />
-          </div>
-          <figcaption>
-            <span>Based in {person.city}</span>
-            <span className="survey-coords">1.29° S, 36.82° E</span>
-          </figcaption>
-        </figure>
+        <AtWork />
         <div>
           <h3 className="about-h">Experience</h3>
           <ol className="timeline">

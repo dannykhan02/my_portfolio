@@ -949,92 +949,172 @@ p {
   gap: clamp(2rem, 6vw, 5rem);
   align-items: start;
 }
-.survey {
+.atwork {
   margin: 0;
   max-width: 420px;
 }
-.survey-view {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: var(--mist);
+.atwork-svg {
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: 1px;
 }
-.survey-view img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 40% 50%;
-}
-.survey-scan {
-  /* a slow LiDAR-style scan line sweeping the terrain */
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 30%;
-  background: linear-gradient(to bottom, rgba(171, 229, 216, 0) 0%, rgba(171, 229, 216, 0.35) 85%, rgba(255, 255, 255, 0.95) 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.95);
-  mix-blend-mode: screen;
-  animation: scan 6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
-@keyframes scan {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(340%);
-  }
-}
-.survey-pin {
-  position: absolute;
-  left: 50%;
-  top: 52%;
-  width: 0.85rem;
-  height: 0.85rem;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: var(--slate);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9);
-}
-.survey-pin::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  border: 1.5px solid var(--slate);
-  animation: ping 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-@keyframes ping {
-  from {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  to {
-    transform: scale(4);
-    opacity: 0;
-  }
-}
-.survey figcaption {
+.atwork figcaption {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
+  flex-wrap: wrap;
   padding: 0.75rem 0.5rem 0.4rem;
   font-size: 0.92rem;
 }
-.survey-coords {
-  font: 400 0.75rem/1.6 var(--font-mono);
+.atwork-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   color: var(--ink-soft);
 }
+.atwork-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #2e7566;
+  box-shadow: 0 0 0 3px rgba(171, 229, 216, 0.6);
+}
+
+/* Illustration motion: typing, code filling in, a blink, steam, and a check when the "build" passes */
+.aw-arm {
+  transform-box: view-box;
+  transform-origin: 124px 234px;
+}
+.aw-arm.front {
+  animation: type-a 0.42s ease-in-out infinite alternate;
+}
+.aw-arm.back {
+  animation: type-b 0.38s ease-in-out infinite alternate;
+}
+@keyframes type-a {
+  to {
+    transform: rotate(-1.6deg);
+  }
+}
+@keyframes type-b {
+  from {
+    transform: rotate(-1.4deg);
+  }
+}
+.aw-head {
+  transform-box: view-box;
+  transform-origin: 122px 206px;
+  animation: nod 4s ease-in-out infinite;
+}
+@keyframes nod {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+.aw-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5s infinite;
+}
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+.aw-line {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: code 7s linear infinite;
+}
+.aw-line.l2 { animation-delay: 0.5s; }
+.aw-line.l3 { animation-delay: 1s; }
+.aw-line.l4 { animation-delay: 1.5s; }
+.aw-line.l5 { animation-delay: 2s; }
+.aw-line.l6 { animation-delay: 2.5s; }
+@keyframes code {
+  0% {
+    transform: scaleX(0);
+  }
+  8%,
+  80% {
+    transform: scaleX(1);
+  }
+  88%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+.aw-cursor {
+  animation: cursor 1s steps(1) infinite;
+}
+@keyframes cursor {
+  50% {
+    opacity: 0;
+  }
+}
+.aw-steam {
+  animation: steam 3s ease-out infinite;
+}
+.aw-steam.s2 {
+  animation-delay: 1.5s;
+}
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+.aw-check {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: check 7s ease-out infinite;
+}
+@keyframes check {
+  0%,
+  42% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.8);
+  }
+  48%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .survey-scan,
-  .survey-pin::after {
+  .aw-arm,
+  .aw-head,
+  .aw-eye,
+  .aw-line,
+  .aw-cursor,
+  .aw-steam,
+  .aw-check {
     animation: none;
   }
-  .survey-scan {
-    display: none;
+  .aw-check {
+    opacity: 1;
   }
 }
 .about-h {
@@ -1089,7 +1169,7 @@ p {
   .about {
     grid-template-columns: 1fr;
   }
-  .survey {
+  .atwork {
     max-width: 320px;
   }
   .timeline li {
