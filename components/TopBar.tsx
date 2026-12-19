@@ -1,20 +1,22 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { IconX } from "@tabler/icons-react";
 import NairobiClock from "./NairobiClock";
+import { contactLinks } from "./contactLinks";
 import { person } from "@/content/site";
 
 const links = [
-  { href: "#work", label: "Work" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
+  { href: "#work", label: "Work", note: "DocIntel, Kibo Pass and other projects" },
+  { href: "#about", label: "About", note: "Background, experience and how I work" },
+  { href: "#contact", label: "Contact", note: "Email, WhatsApp and profiles" },
 ];
 
 export default function TopBar() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
-  // A native <dialog> gives us focus trapping, Escape to close and the inert page for free.
+  // A native <dialog> gives focus trapping, Escape to close and an inert page behind it.
   const show = () => {
     dialog.current?.showModal();
     setOpen(true);
@@ -33,7 +35,12 @@ export default function TopBar() {
         <NairobiClock />
       </span>
       <button className="bar-menu" type="button" aria-haspopup="dialog" aria-expanded={open} onClick={show}>
-        menu
+        <span className="burger" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        Menu
       </button>
 
       <dialog
@@ -45,28 +52,47 @@ export default function TopBar() {
       >
         <div className="menu-inner">
           <div className="menu-top">
-            <p className="label">Menu</p>
-            <button type="button" className="bar-menu" onClick={hide} autoFocus>
-              close
+            <span className="menu-avail">
+              <span className="menu-dot" aria-hidden="true" />
+              Available for freelance
+            </span>
+            <button type="button" className="menu-close" onClick={hide} autoFocus aria-label="Close menu">
+              <IconX size={20} stroke={1.6} aria-hidden />
             </button>
           </div>
+
           <nav aria-label="Main">
-            <ol className="menu-links">
-              {links.map((l, i) => (
+            <ul className="menu-links" role="list">
+              {links.map((l) => (
                 <li key={l.href}>
                   <a href={l.href} onClick={hide}>
-                    <span className="menu-num" aria-hidden="true">{String(i + 2).padStart(2, "0")}</span>
-                    {l.label}
+                    <span className="menu-link-label">{l.label}</span>
+                    <span className="menu-link-note">{l.note}</span>
                   </a>
                 </li>
               ))}
-            </ol>
+            </ul>
           </nav>
+
           <div className="menu-foot">
-            <a href={`mailto:${person.email}`}>{person.email}</a>
-            <a href={person.cv} download>
-              Download CV
-            </a>
+            <ul className="menu-contact" role="list" aria-label="Contact and profiles">
+              {contactLinks.map(({ label, href, Icon, external, download }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    aria-label={label === "CV" ? "Download CV" : label}
+                    title={label === "CV" ? "Download CV" : label}
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    {...(download ? { download: true } : {})}
+                  >
+                    <Icon size={20} stroke={1.6} aria-hidden />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="menu-where">
+              <NairobiClock />
+            </p>
           </div>
         </div>
       </dialog>

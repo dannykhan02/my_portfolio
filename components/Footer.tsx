@@ -1,48 +1,6 @@
-import {
-  IconBrandGithub,
-  IconBrandInstagram,
-  IconBrandLinkedin,
-  IconBrandWhatsapp,
-  IconFileDownload,
-  IconMail,
-} from "@tabler/icons-react";
-import type { ComponentType } from "react";
+import { IconMail } from "@tabler/icons-react";
 import { person } from "@/content/site";
-
-type Item = {
-  label: string;
-  value: string;
-  href: string;
-  Icon: ComponentType<{ size?: number; stroke?: number; "aria-hidden"?: boolean }>;
-  external?: boolean;
-  download?: boolean;
-};
-
-const social = Object.fromEntries(person.socials.map((s) => [s.label, s]));
-
-const groups: { title: string; items: Item[] }[] = [
-  {
-    title: "Contact",
-    items: [
-      { label: "Email", value: person.email, href: `mailto:${person.email}`, Icon: IconMail },
-      { label: "WhatsApp", value: person.whatsappDisplay, href: `https://wa.me/${person.whatsapp}`, Icon: IconBrandWhatsapp, external: true },
-    ],
-  },
-  {
-    title: "Elsewhere",
-    items: [
-      { label: "GitHub", value: social.GitHub.handle, href: social.GitHub.href, Icon: IconBrandGithub, external: true },
-      { label: "LinkedIn", value: social.LinkedIn.handle, href: social.LinkedIn.href, Icon: IconBrandLinkedin, external: true },
-      { label: "Instagram", value: social.Instagram.handle, href: social.Instagram.href, Icon: IconBrandInstagram, external: true },
-    ],
-  },
-  {
-    title: "Download",
-    items: [{ label: "CV", value: "Word document", href: person.cv, Icon: IconFileDownload, download: true }],
-  },
-];
-
-const links = groups.flatMap((g) => g.items);
+import { contactLinks as links } from "./contactLinks";
 
 // A compact footer resting on the same glass terrain as the hero, so the page ends where it began.
 export default function Footer() {

@@ -1,5 +1,6 @@
 import Chapter from "./Chapter";
 import AtWork from "./AtWork";
+import HttpFlow from "./HttpFlow";
 import { about, certifications, experience } from "@/content/site";
 
 // "May 2025" -> "2025-05" for the <time> element
@@ -12,7 +13,7 @@ const iso = (s: string) => {
 
 export default function About() {
   return (
-    <Chapter id="about" num={3} title="About" intro={about.map((p) => <p key={p.slice(0, 16)}>{p}</p>)}>
+    <Chapter id="about" title="About" intro={about.map((p) => <p key={p.slice(0, 16)}>{p}</p>)}>
       <div className="about">
         <AtWork />
         <div>
@@ -39,6 +40,7 @@ export default function About() {
           </ul>
         </div>
       </div>
+      <HttpFlow />
     </Chapter>
   );
 }

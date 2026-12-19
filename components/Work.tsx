@@ -37,7 +37,6 @@ export default function Work() {
   return (
     <Chapter
       id="work"
-      num={2}
       title="Work"
       intro={<p>A few things I&apos;ve worked on recently. The first three have a closer look.</p>}
     >
