@@ -1,6 +1,5 @@
 import Chapter from "./Chapter";
-import AtWork from "./AtWork";
-import HttpFlow from "./HttpFlow";
+import HttpsSetup from "./HttpsSetup";
 import { about, certifications, experience } from "@/content/site";
 
 // "May 2025" -> "2025-05" for the <time> element
@@ -15,7 +14,7 @@ export default function About() {
   return (
     <Chapter id="about" title="About" intro={about.map((p) => <p key={p.slice(0, 16)}>{p}</p>)}>
       <div className="about">
-        <AtWork />
+        <HttpsSetup />
         <div>
           <h3 className="about-h">Experience</h3>
           <ol className="timeline">
@@ -40,7 +39,6 @@ export default function About() {
           </ul>
         </div>
       </div>
-      <HttpFlow />
     </Chapter>
   );
 }
