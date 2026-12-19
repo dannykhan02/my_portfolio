@@ -39,7 +39,7 @@ export default function Work() {
       id="work"
       num={2}
       title="Work"
-      intro={<p>Systems that take payments, sell tickets and manage bookings. Three of them open into a closer look.</p>}
+      intro={<p>A few things I&apos;ve worked on recently. The first three have a closer look.</p>}
     >
       <Index list={list} current={slug} onOpen={open} />
       <CaseStudy key={slug} slug={slug} />

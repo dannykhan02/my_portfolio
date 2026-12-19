@@ -18,10 +18,10 @@ export default function Home() {
       </main>
       <footer className="footer" id="contact" aria-labelledby="contact-title">
         <div className="footer-top">
-          <h2 id="contact-title">Have a project in mind?</h2>
+          <h2 id="contact-title">Want to work together?</h2>
           <div className="footer-cta">
-            <p>Tell me what you&apos;re building. I usually reply within a day.</p>
-            <a className="footer-btn" href={`mailto:${person.email}?subject=${encodeURIComponent("Project enquiry")}`}>
+            <p>Send a note about a project or a role. I usually reply within a day.</p>
+            <a className="footer-btn" href={`mailto:${person.email}?subject=${encodeURIComponent("Hello")}`}>
               Email me
             </a>
           </div>

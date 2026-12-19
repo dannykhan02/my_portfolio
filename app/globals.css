@@ -11,8 +11,9 @@
   --slate-line: #2f4652;
   --mint: #abe5d8;
 
-  --font-sans: "Geist Variable", system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --font-sans: "Funnel Sans Variable", system-ui, sans-serif;
+  --font-display: "Funnel Display Variable", "Funnel Sans Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   --edge: clamp(1rem, 1.6vw, 1.5rem); /* the page margin the reference uses */
   --bar-h: 4.75rem;
@@ -125,7 +126,7 @@ p {
 }
 .hero-panel {
   position: relative;
-  height: calc(100svh - var(--bar-h) - clamp(11rem, 22vh, 13rem));
+  height: calc(100svh - var(--bar-h) - clamp(13rem, 28vh, 16rem));
   min-height: 420px;
   overflow: hidden;
   background: var(--mist);
@@ -229,9 +230,18 @@ p {
   padding: 1.75rem 0 2rem;
 }
 .hero-foot h1 {
-  font: 300 clamp(1.75rem, 3.4vw, 3rem) / 1.12 var(--font-sans);
+  font: 300 clamp(1.75rem, 3vw, 2.6rem) / 1.12 var(--font-display);
   letter-spacing: -0.03em;
   max-width: 24ch;
+}
+.hero-intro {
+  display: grid;
+  gap: 0.6rem;
+}
+.hero-intro p {
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  color: var(--ink-soft);
+  max-width: 44ch;
 }
 .hero-scroll {
   font-weight: 500;
@@ -284,7 +294,7 @@ p {
   color: var(--ink-soft);
 }
 .chapter-title {
-  font: 300 clamp(2.5rem, 5vw, 4rem) / 1 var(--font-sans);
+  font: 300 clamp(2.5rem, 5vw, 4rem) / 1 var(--font-display);
   letter-spacing: -0.04em;
 }
 .chapter-body {
@@ -337,7 +347,7 @@ p {
   border-bottom: 1px solid var(--slate-line);
 }
 .footer-top h2 {
-  font: 300 clamp(2.4rem, 5vw, 4rem) / 1.05 var(--font-sans);
+  font: 300 clamp(2.4rem, 5vw, 4rem) / 1.05 var(--font-display);
   letter-spacing: -0.04em;
   max-width: 14ch;
 }
@@ -551,7 +561,7 @@ p {
   padding: 1rem;
 }
 .cs-big {
-  font: 300 2.2rem/1.1 var(--font-sans) !important;
+  font: 300 2.2rem/1.1 var(--font-display) !important;
   color: var(--paper) !important;
   letter-spacing: -0.02em;
   margin: 0.4rem 0 0.9rem;
@@ -760,7 +770,7 @@ p {
   gap: 1rem;
   padding: 0.6rem 0;
   border-bottom: 1px solid var(--hair);
-  font: 300 clamp(2.4rem, 9vw, 3.4rem) / 1.1 var(--font-sans);
+  font: 300 clamp(2.4rem, 9vw, 3.4rem) / 1.1 var(--font-display);
   letter-spacing: -0.04em;
   text-decoration: none;
 }
@@ -832,7 +842,7 @@ p {
   gap: 0.25rem;
 }
 .index-title {
-  font: 400 clamp(1.3rem, 2.2vw, 1.75rem) / 1.15 var(--font-sans);
+  font: 400 clamp(1.3rem, 2.2vw, 1.75rem) / 1.15 var(--font-display);
   letter-spacing: -0.02em;
 }
 .index-sum {

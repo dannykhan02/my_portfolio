@@ -100,7 +100,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
 
         <div className="cs-block">
           <div className="cs-row cs-right">
-            <span className="cs-tag">Role: {project.role}</span>
+            <span className="cs-tag">Role: {project.role.split(",")[0]}</span>
           </div>
           <div className="cs-scatter" aria-hidden="true">
             {dots.map((d, i) => (

@@ -11,7 +11,7 @@ const iso = (s: string) => {
 
 export default function About() {
   return (
-    <Chapter id="about" num={3} title="About" intro={about.slice(0, 2).map((p) => <p key={p.slice(0, 16)}>{p}</p>)}>
+    <Chapter id="about" num={3} title="About" intro={about.map((p) => <p key={p.slice(0, 16)}>{p}</p>)}>
       <div className="about">
         <figure className="glass-frame about-photo">
           <img src={person.photo} alt={`Portrait of ${person.name}`} width={592} height={592} loading="lazy" />

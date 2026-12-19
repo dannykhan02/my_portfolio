@@ -10,8 +10,7 @@ export const person = {
   whatsappDisplay: "+254 746 604 602",
   cv: "/Daniel-Kemboi-CV.docx",
   photo: "/profile-picture.png",
-  intro:
-    "I build web apps that take payments, sell tickets and manage bookings, mostly for Kenyan businesses, from the database to the last button.",
+  intro: "Lately I've been working on document AI, event ticketing and payments.",
   socials: [
     { label: "GitHub", handle: "dannykhan02", href: "https://github.com/dannykhan02" },
     { label: "LinkedIn", handle: "daniel-kemboi", href: "https://www.linkedin.com/in/daniel-kemboi-73386a293/" },
@@ -20,9 +19,9 @@ export const person = {
 };
 
 export const about = [
-  "I'm a full-stack developer working across React, TypeScript, Python, PHP and Laravel. Most of what I ship handles money or bookings: M-Pesa and Paystack checkouts, ticket sales, hostel reservations, school fees.",
-  "I care about the parts people don't see until they break: authentication, role-based access, payment callbacks, and databases that stay fast as they grow.",
-  "I work well alone or leading a small team, and I'm currently taking on freelance projects.",
+  "I'm a full-stack developer based in Nairobi. Most days that means React and TypeScript on the front, and Laravel or Python on the back.",
+  "A lot of my work ends up touching money and bookings, so I spend time on the quiet parts: sign-in, permissions, payment callbacks and keeping databases quick.",
+  "I'm open to freelance projects and full-time roles.",
 ];
 
 export type Status = "Live" | "In progress";
@@ -46,6 +45,49 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "docintel",
+    title: "DocIntel",
+    year: "2026",
+    role: "Full-stack developer",
+    kind: "Product",
+    summary: "Reads long, complex documents and shows the findings, risks, evidence and decisions inside them.",
+    overview:
+      "A document intelligence app for teams whose work lives in documents. Upload a PDF, Word file, spreadsheet or image, and it pulls out what matters with links back to the source.",
+    challenge: "Making AI findings trustworthy enough to act on, across very different file types.",
+    approach:
+      "Every finding is tied to the passage it came from and highlighted in the original file. Claude does the reading; PostgreSQL with pgvector handles search.",
+    highlights: [
+      "Findings linked to highlighted source passages",
+      "Deadlines turned into reminders",
+      "Search and comparison across related documents",
+    ],
+    stack: ["React", "TypeScript", "Vite", "Laravel", "PostgreSQL", "pgvector", "Redis", "Claude API"],
+    status: "Live",
+    image: "/docintel.webp",
+    live: "https://docintel.co.ke",
+  },
+  {
+    slug: "kibo",
+    title: "Kibo Pass",
+    year: "2026",
+    role: "Full-stack developer, team project",
+    kind: "Product",
+    summary: "Event ticketing for Kenya: checkout in shillings, a QR ticket for every seat, and scanning at the door.",
+    overview:
+      "An event ticketing platform built with a small team. Organizers run events from their own workspace, buyers pay through Paystack, and door staff scan tickets on their phones.",
+    challenge: "Selling tickets without overselling or losing a payment, even when many people buy at once.",
+    approach:
+      "Totals are fixed at reservation, every payment attempt is saved before the provider is called, and database constraints guarantee one ticket per seat.",
+    highlights: [
+      "Paystack checkout in KES",
+      "Individual QR ticket and PDF per seat",
+      "Two-step verification for organizers",
+    ],
+    stack: ["Next.js", "TypeScript", "Laravel", "PostgreSQL", "Redis", "Paystack"],
+    status: "In progress",
+    image: "/kibo.webp",
+  },
   {
     slug: "ticketing",
     title: "Ticketing System",
@@ -320,36 +362,36 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Tools", items: ["Git and GitHub", "Docker", "Postman", "cPanel", "Netlify"] },
 ];
 
-// Projects shown in the Work index, in order. The first three open into case studies.
-export const selectedWork = ["ticketing", "hostels", "school", "magnet", "aceoffades"];
+// Projects shown in the Work index, in order. Those with a case study open into one.
+export const selectedWork = ["docintel", "kibo", "hostels", "ticketing", "aceoffades"];
 
 type Point = { id: string; title: string; body: string; metricLabel: string; metric: string; x: number; y: number };
 
 // Case-study infographics. Each point is a hotspot on that project's terrain.
-// Every figure here comes from the project's own write-up above.
+// Every figure here comes from the project's own code or write-up.
 export const caseStudies: Record<string, { terrain: string; points: Point[] }> = {
-  ticketing: {
-    terrain: "/terrain-ticketing.webp",
+  docintel: {
+    terrain: "/terrain-a.webp",
     points: [
-      { id: "01", title: "Payment flow", body: "Ticket buyers pay with M-Pesa, or by card through Paystack.", metricLabel: "Payment providers", metric: "2", x: 22, y: 26 },
-      { id: "02", title: "Live notifications", body: "Ticket updates reach users the moment they happen, pushed over WebSockets.", metricLabel: "Updates", metric: "Real-time", x: 58, y: 64 },
-      { id: "03", title: "Reporting dashboard", body: "Reports turn ticket history into business insight, and database indexing cut ticket resolution time by 40%.", metricLabel: "Resolution time", metric: "\u221240%", x: 80, y: 22 },
+      { id: "01", title: "Source evidence", body: "Every finding links back to the passage it came from, highlighted in the original file.", metricLabel: "File types", metric: "4", x: 22, y: 26 },
+      { id: "02", title: "Findings and deadlines", body: "Claude reads long documents and pulls out risks, decisions and deadlines. Deadlines can become reminders.", metricLabel: "Model", metric: "Claude", x: 58, y: 64 },
+      { id: "03", title: "Related documents", body: "Embeddings stored in PostgreSQL with pgvector make it possible to search and compare related documents.", metricLabel: "Vector search", metric: "pgvector", x: 80, y: 22 },
+    ],
+  },
+  kibo: {
+    terrain: "/terrain-b.webp",
+    points: [
+      { id: "01", title: "Checkout", body: "The total is fixed when tickets are reserved, and each payment attempt is saved before Paystack is called.", metricLabel: "Currency", metric: "KES", x: 24, y: 34 },
+      { id: "02", title: "QR tickets", body: "Every seat gets its own ticket with a QR code and a PDF. The code is stored as a hash, never shown in lists.", metricLabel: "Tickets", metric: "1 per seat", x: 52, y: 70 },
+      { id: "03", title: "At the door", body: "Door staff scan tickets on their phones, and organizers sign in with two-step verification.", metricLabel: "Organizer sign-in", metric: "2-step", x: 78, y: 28 },
     ],
   },
   hostels: {
-    terrain: "/terrain-hostels.webp",
+    terrain: "/terrain-c.webp",
     points: [
       { id: "01", title: "Search and booking", body: "Students search for accommodation and book a room, with photos that load as they scroll.", metricLabel: "Page load time", metric: "\u221250%", x: 30, y: 58 },
       { id: "02", title: "M-Pesa payments", body: "Bookings are paid through the M-Pesa API.", metricLabel: "Payments", metric: "M-Pesa", x: 66, y: 30 },
       { id: "03", title: "Secure sign-in", body: "JWT sign-in with role-based access keeps student and admin areas apart.", metricLabel: "Access", metric: "Role-based", x: 84, y: 70 },
-    ],
-  },
-  school: {
-    terrain: "/terrain-school.webp",
-    points: [
-      { id: "01", title: "Enrolment and fees", body: "Student enrolment, fee collection and payment tracking in one Laravel API.", metricLabel: "API", metric: "Laravel", x: 24, y: 34 },
-      { id: "02", title: "Role-based dashboards", body: "Admins, teachers and parents each get their own dashboard, secured with Laravel Sanctum.", metricLabel: "Roles", metric: "3", x: 52, y: 70 },
-      { id: "03", title: "Attendance analytics", body: "Charts of attendance trends and fee collection, built with Recharts.", metricLabel: "Charts", metric: "Recharts", x: 78, y: 28 },
     ],
   },
 };
@@ -365,5 +407,8 @@ export const stackIcons: Record<string, string> = {
   Laravel: "/laravel.png",
   PHP: "/php.png",
   Python: "/python.png",
+  Vite: "/vite.png",
+  "Node.js": "/Node.png",
+  Docker: "/docker.png",
   CSS: "/Css.png",
 };

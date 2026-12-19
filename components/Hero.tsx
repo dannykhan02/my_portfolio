@@ -1,17 +1,17 @@
-import { caseStudies, projects } from "@/content/site";
+import { caseStudies, person, projects } from "@/content/site";
 
 // The hero is the surveyed terrain itself: three pins, each opening a case study.
 const pins = [
-  { slug: "ticketing", x: 24, y: 46 },
-  { slug: "hostels", x: 63, y: 30 },
-  { slug: "school", x: 78, y: 70 },
+  { slug: "docintel", x: 24, y: 46 },
+  { slug: "kibo", x: 63, y: 30 },
+  { slug: "hostels", x: 78, y: 70 },
 ];
 
 export default function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="hero-panel">
-        <img className="hero-terrain" src={caseStudies.ticketing.terrain} alt="" width={2000} height={1055} />
+        <img className="hero-terrain" src={caseStudies.docintel.terrain} alt="" width={2000} height={1055} />
         <ul className="hero-pins" aria-label="Case studies">
           {pins.map((p, i) => {
             const project = projects.find((x) => x.slug === p.slug)!;
@@ -27,7 +27,10 @@ export default function Hero() {
         </ul>
       </div>
       <div className="hero-foot">
-        <h1 id="hero-title">I build the payment, ticketing and booking systems Kenyan businesses run on.</h1>
+        <div className="hero-intro">
+          <h1 id="hero-title">Daniel Kemboi, full-stack developer in Nairobi.</h1>
+          <p>{person.intro}</p>
+        </div>
         <a className="hero-scroll" href="#work">
           See my work
         </a>
