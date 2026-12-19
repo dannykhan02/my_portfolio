@@ -68,7 +68,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
               <div className="cs-card-foot">
                 <span>Status:</span>
                 <span>
-                  {project.status} <Pips n={3} />
+                  {project.status} <Pips n={project.status === "Live" ? 3 : 2} />
                 </span>
               </div>
             </div>
@@ -88,7 +88,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
             <div className="cs-block">
               <div className="cs-row">
                 <span>Status:</span>
-                <Pips n={3} />
+                <Pips n={project.status === "Live" ? 3 : 2} />
               </div>
               <p className="cs-big">{project.status}</p>
               <div className="cs-meter">
