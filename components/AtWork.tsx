@@ -11,7 +11,7 @@ export default function AtWork() {
         aria-labelledby="atwork-title atwork-desc"
         className="atwork-svg"
       >
-        <title id="atwork-title">Illustration of {person.name} working</title>
+        <title id="atwork-title">{`Illustration of ${person.name} working`}</title>
         <desc id="atwork-desc">
           A developer sits at a desk typing on a laptop. Code appears on the monitor line by line: a checkout that pays for a cart, issues tickets and notifies the buyer, followed by a note that all tests passed.
         </desc>
