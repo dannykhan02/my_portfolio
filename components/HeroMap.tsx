@@ -80,7 +80,7 @@ export default function HeroMap() {
                     {p.status}
                   </span>
                   <button type="button" className="map-close" onClick={() => setOpen(null)} aria-label="Close" autoFocus>
-                    <IconX size={16} aria-hidden />
+                    <IconX size={14} aria-hidden />
                   </button>
                 </div>
                 <img className="map-shot" src={p.image} alt={`Screenshot of ${p.title}`} width={1152} height={720} />
@@ -91,9 +91,9 @@ export default function HeroMap() {
                     {p.role.split(",")[0]}, {p.year}
                   </p>
                   <ul className="map-stack" aria-label="Built with">
-                    {p.stack.slice(0, 4).map((name) => (
+                    {p.stack.slice(0, 3).map((name) => (
                       <li key={name}>
-                        <TechIcon name={name} size={14} />
+                        <TechIcon name={name} size={12} />
                         {name}
                       </li>
                     ))}
@@ -102,7 +102,7 @@ export default function HeroMap() {
                     {p.live && (
                       <a className="map-btn solid" href={p.live} target="_blank" rel="noopener noreferrer">
                         Open project
-                        <IconArrowUpRight size={16} aria-hidden />
+                        <IconArrowUpRight size={14} aria-hidden />
                         <span className="sr-only"> (opens in a new tab)</span>
                       </a>
                     )}
