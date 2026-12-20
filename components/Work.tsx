@@ -98,7 +98,7 @@ function Index({
   );
 }
 
-// Every other project: a screenshot grid (a swipeable row on phones), each linking to its page
+// Every other project: a screenshot grid (a compact list on phones), each linking to its page
 function MoreWork() {
   const rest = projects.filter((p) => !selectedWork.includes(p.slug));
   return (
@@ -124,6 +124,7 @@ function MoreWork() {
                 <span className="more-sum">{p.summary}</span>
                 <span className="more-meta">
                   {p.kind === "Client" ? "Client work" : "Product"}, {p.year}
+                  <span className="more-meta-status">, {p.status}</span>
                 </span>
               </span>
             </a>
