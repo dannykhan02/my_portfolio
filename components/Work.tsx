@@ -98,24 +98,38 @@ function Index({
   );
 }
 
-// Every other project, as plain links to its own page
+// Every other project: a screenshot grid (a swipeable row on phones), each linking to its page
 function MoreWork() {
   const rest = projects.filter((p) => !selectedWork.includes(p.slug));
   return (
-    <nav className="more-work" aria-labelledby="more-work-title">
-      <h3 id="more-work-title">More projects</h3>
-      <ul role="list">
+    <section className="more-work" aria-labelledby="more-work-title">
+      <div className="more-head">
+        <h3 id="more-work-title">More projects</h3>
+        <p>
+          {rest.length} more, from school and payment systems to client sites. Each has its own page.
+        </p>
+      </div>
+      <ul className="more-grid" role="list">
         {rest.map((p) => (
           <li key={p.slug}>
-            <a href={projectUrl(p.slug)}>
-              <span className="more-title">{p.title}</span>
-              <span className="more-meta">
-                {p.kind === "Client" ? "Client work" : "Product"}, {p.year}
+            <a href={projectUrl(p.slug)} className="more-card">
+              <span className="more-shot glass-frame">
+                <img src={p.image} alt="" loading="lazy" width={640} height={400} />
+                <span className="index-status more-status" data-status={p.status}>
+                  {p.status}
+                </span>
+              </span>
+              <span className="more-text">
+                <span className="more-title">{p.title}</span>
+                <span className="more-sum">{p.summary}</span>
+                <span className="more-meta">
+                  {p.kind === "Client" ? "Client work" : "Product"}, {p.year}
+                </span>
               </span>
             </a>
           </li>
         ))}
       </ul>
-    </nav>
+    </section>
   );
 }
