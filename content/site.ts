@@ -320,22 +320,12 @@ export const experience: Job[] = [
       "Cut load times by an average of 45% through performance work",
     ],
   },
-  {
-    title: "Software engineering intern",
-    company: "Koduor and Company Ltd",
-    start: "May 2024",
-    end: "Aug 2024",
-    points: [
-      "Built components for a freelancer mobile platform with 5,000+ users",
-      "Contributed to an internal ERP for resource planning",
-      "Implemented core features of an internal ticketing tool",
-    ],
-  },
+
   {
     title: "Software engineering intern",
     company: "CyberTap",
-    start: "Jan 2024",
-    end: "Mar 2024",
+    start: "Jan 2025",
+    end: "Apr 2025",
     points: [
       "Built a secure authentication system",
       "Developed APIs serving 50,000+ requests a day",
