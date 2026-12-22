@@ -6,11 +6,12 @@ import { IconArrowUpRight, IconX } from "@tabler/icons-react";
 import { projects } from "@/content/site";
 import TechIcon from "./TechIcon";
 
-// The hero terrain works like a map: each pin opens a card for that project, right on the map.
+// Each pin stands on its project's glass object and opens a card for it. x/y are for the wide
+// picture, mx/my for the tall one used on phones and tablets (percent of the picture).
 const pins = [
-  { slug: "docintel", x: 24, y: 46 },
-  { slug: "kibo", x: 63, y: 30 },
-  { slug: "hostels", x: 78, y: 70 },
+  { slug: "docintel", x: 26.1, y: 43, mx: 36.5, my: 27.3 },
+  { slug: "kibo", x: 54.1, y: 30.5, mx: 64.3, my: 39.5 },
+  { slug: "hostels", x: 78.5, y: 58.7, mx: 38, my: 72.5 },
 ];
 
 export default function HeroMap() {
@@ -46,7 +47,7 @@ export default function HeroMap() {
   }, [open]);
 
   return (
-    <ul className="hero-pins" aria-label="Projects on the map" ref={mapRef}>
+    <ul className="hero-pins hero-cover" aria-label="Projects on the map" ref={mapRef}>
       {pins.map((pin, i) => {
         const p = projects.find((x) => x.slug === pin.slug)!;
         const isOpen = open === pin.slug;
@@ -58,23 +59,31 @@ export default function HeroMap() {
             data-flip={pin.x > 60}
             data-low={pin.y > 55}
             data-open={isOpen}
-            style={{ left: `${pin.x}%`, top: `${pin.y}%`, animationDelay: `${0.4 + i * 0.15}s` }}
+            style={
+              {
+                "--x": `${pin.x}%`,
+                "--y": `${pin.y}%`,
+                "--mx": `${pin.mx}%`,
+                "--my": `${pin.my}%`,
+                animationDelay: `${0.4 + i * 0.15}s`,
+              } as React.CSSProperties
+            }
           >
             <button
               type="button"
-              className="hero-pin"
+              className="hero-pin glass"
               aria-expanded={isOpen}
               aria-controls={cardId}
               onClick={() => setOpen(isOpen ? null : pin.slug)}
             >
-              <span className="hero-pin-dot" aria-hidden="true">
-                <span className="hero-pin-plus">+</span>
+              <span className="hero-pin-plus" aria-hidden="true">
+                +
               </span>
-              <span className="hero-pin-label">{p.title}</span>
+              {p.title}
             </button>
 
             {isOpen && portal(small, (
-              <div className={`map-card${small ? " sheet" : ""}`} id={cardId} role="dialog" aria-label={p.title}>
+              <div className={`map-card glass${small ? " sheet" : ""}`} id={cardId} role="dialog" aria-label={p.title}>
                 <div className="map-card-head">
                   <span className="index-status" data-status={p.status}>
                     {p.status}

@@ -366,27 +366,27 @@ type Point = { id: string; title: string; body: string; metricLabel: string; met
 // Every figure here comes from the project's own code or write-up.
 export const caseStudies: Record<string, { terrain: string; points: Point[] }> = {
   docintel: {
-    terrain: "/terrain-a.webp",
+    terrain: "/glass-docintel.webp",
     points: [
-      { id: "01", title: "Security", body: "Search only looks inside your own workspace, uploads are scanned for malware, and the audit log can't be edited afterwards.", metricLabel: "Audit log", metric: "Locked", x: 22, y: 26 },
-      { id: "02", title: "Billing", body: "Credits are held while a document is read and charged once, when its results are published.", metricLabel: "Failed run", metric: "No charge", x: 58, y: 64 },
-      { id: "03", title: "Interface", body: "Findings open the exact passage they came from, highlighted in the original file, so people can check the AI.", metricLabel: "Every finding", metric: "Sourced", x: 80, y: 22 },
+      { id: "01", title: "Security", body: "Search only looks inside your own workspace, uploads are scanned for malware, and the audit log can't be edited afterwards.", metricLabel: "Audit log", metric: "Locked", x: 33.2, y: 27.9 },
+      { id: "02", title: "Billing", body: "Credits are held while a document is read and charged once, when its results are published.", metricLabel: "Failed run", metric: "No charge", x: 47.2, y: 40.4 },
+      { id: "03", title: "Interface", body: "Findings open the exact passage they came from, highlighted in the original file, so people can check the AI.", metricLabel: "Every finding", metric: "Sourced", x: 37.1, y: 50.4 },
     ],
   },
   kibo: {
-    terrain: "/terrain-b.webp",
+    terrain: "/glass-kibo.webp",
     points: [
-      { id: "01", title: "Security", body: "Ticket codes are long random secrets, stored hashed and encrypted. Organizers sign in with two-step verification.", metricLabel: "Organizer sign-in", metric: "2-step", x: 24, y: 34 },
-      { id: "02", title: "Payments", body: "Prices come from the server, and a payment only counts after it's confirmed with Paystack.", metricLabel: "Each order", metric: "Paid once", x: 52, y: 70 },
-      { id: "03", title: "The rush", body: "Tested with 1,000 attempts at 100 tickets. Exactly 100 were held and the rest were refused.", metricLabel: "Oversold", metric: "0", x: 78, y: 28 },
+      { id: "01", title: "Security", body: "Ticket codes are long random secrets, stored hashed and encrypted. Organizers sign in with two-step verification.", metricLabel: "Organizer sign-in", metric: "2-step", x: 44.5, y: 43.0 },
+      { id: "02", title: "Payments", body: "Prices come from the server, and a payment only counts after it's confirmed with Paystack.", metricLabel: "Each order", metric: "Paid once", x: 29.8, y: 50.9 },
+      { id: "03", title: "The rush", body: "Tested with 1,000 attempts at 100 tickets. Exactly 100 were held and the rest were refused.", metricLabel: "Oversold", metric: "0", x: 53.6, y: 34.7 },
     ],
   },
   hostels: {
-    terrain: "/terrain-c.webp",
+    terrain: "/glass-hostels.webp",
     points: [
-      { id: "01", title: "Search and booking", body: "Students search for accommodation and book a room, with photos that load as they scroll.", metricLabel: "Page load time", metric: "\u221250%", x: 30, y: 58 },
-      { id: "02", title: "M-Pesa payments", body: "Bookings are paid through the M-Pesa API.", metricLabel: "Payments", metric: "M-Pesa", x: 66, y: 30 },
-      { id: "03", title: "Secure sign-in", body: "JWT sign-in with role-based access keeps student and admin areas apart.", metricLabel: "Access", metric: "Role-based", x: 84, y: 70 },
+      { id: "01", title: "Search and booking", body: "Students search for accommodation and book a room, with photos that load as they scroll.", metricLabel: "Page load time", metric: "\u221250%", x: 32.8, y: 33.4 },
+      { id: "02", title: "M-Pesa payments", body: "Bookings are paid through the M-Pesa API.", metricLabel: "Payments", metric: "M-Pesa", x: 47.8, y: 27.9 },
+      { id: "03", title: "Secure sign-in", body: "JWT sign-in with role-based access keeps student and admin areas apart.", metricLabel: "Access", metric: "Role-based", x: 38.2, y: 60.1 },
     ],
   },
 };

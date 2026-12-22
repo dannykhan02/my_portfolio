@@ -1,163 +1,94 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { caseStudies, projects } from "@/content/site";
 import TechIcon from "./TechIcon";
 
-// The infographic: glassy terrain with hotspots, a floating card on the open point,
-// and the slate data panel on the right, modelled on the reference's "Software" block.
+// One project on its own glass landscape. The numbered pins and the list in the frosted panel
+// control the same three points, so either works.
 export default function CaseStudy({ slug }: { slug: string }) {
   const project = projects.find((p) => p.slug === slug)!;
-  const caseStudy = caseStudies[slug];
+  const { terrain, points } = caseStudies[slug];
   const [active, setActive] = useState(0);
-  const [cardOpen, setCardOpen] = useState(true);
-  const point = caseStudy.points[active];
-
-  // Fixed pseudo-random dots for the scatter grid, so server and browser render the same thing.
-  const dots = useMemo(() => {
-    let seed = 7;
-    const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-    return Array.from({ length: 70 }, () => ({ x: rnd() * 100, y: rnd() * 100, d: rnd() * 4, s: rnd() > 0.85 }));
-  }, []);
-  const bars = useMemo(() => {
-    let seed = 3;
-    const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-    return Array.from({ length: 20 }, () => 25 + rnd() * 75);
-  }, []);
-
-  const select = (i: number) => {
-    setActive(i);
-    setCardOpen(true);
-  };
 
   return (
     <div className="cs" id="case-study" aria-label={`Case study: ${project.title}`} role="region">
       <div className="cs-map">
-        <img className="cs-terrain" src={caseStudy.terrain} alt="" width={2000} height={1055} />
-
-        {caseStudy.points.map((p, i) => (
-          <button
-            key={p.id}
-            className="cs-pin"
-            data-active={active === i}
-            style={{ left: `${p.x}%`, top: `${p.y}%` }}
-            onClick={() => select(i)}
-            aria-label={`Show point ${p.id}: ${p.title}`}
-            aria-pressed={active === i}
-          >
-            <span aria-hidden="true">+</span>
-          </button>
-        ))}
-
-        {cardOpen && (
-            <div
-              key={point.id}
-              className="cs-card"
-              style={{ left: `calc(${point.x}% + 2.25rem)`, top: `calc(${point.y}% - 1.25rem)` }}
-              data-flip={point.x > 60}
+        <div className="cs-cover">
+          <img className="cs-terrain" src={terrain} alt="" width={1640} height={902} loading="lazy" />
+          {points.map((p, i) => (
+            <button
+              key={p.id}
+              type="button"
+              className="cs-pin glass"
+              aria-pressed={active === i}
+              aria-label={`Show ${p.title}`}
+              style={{ left: `${p.x}%`, top: `${p.y}%` }}
+              onClick={() => setActive(i)}
             >
-              <div className="cs-card-head">
-                <span>{point.id}</span>
-                <button onClick={() => setCardOpen(false)} aria-label="Close card">
-                  ×
-                </button>
-              </div>
-              <div className="cs-card-body">
-                <h3>{point.title}</h3>
-                <p>{point.body}</p>
-              </div>
-              <div className="cs-card-foot">
-                <span>Status:</span>
-                <span>
-                  {project.status} <Pips n={project.status === "Live" ? 3 : 2} />
-                </span>
-              </div>
-            </div>
-          )}
+              <span aria-hidden="true">{i + 1}</span>
+            </button>
+          ))}
+        </div>
       </div>
 
-      <aside className="cs-panel" aria-live="polite">
-        <div className="cs-row cs-head">
-          <span>Point {point.id}</span>
-          <span>{project.title}</span>
+      <div className="cs-panel glass">
+        <div className="cs-top">
+          <h3>{project.title}</h3>
+          <span className="index-status" data-status={project.status}>
+            {project.status}
+          </span>
         </div>
-          <div key={point.id} className="cs-fade">
-            <div className="cs-block">
-              <h3>{point.title}</h3>
-              <p>{point.body}</p>
-            </div>
-            <div className="cs-block">
-              <div className="cs-row">
-                <span>Status:</span>
-                <Pips n={project.status === "Live" ? 3 : 2} />
-              </div>
-              <p className="cs-big">{project.status}</p>
-              <div className="cs-meter">
-                <span>{point.metricLabel}</span>
-                <strong>{point.metric}</strong>
-              </div>
-            </div>
-          </div>
+        <p className="cs-role">
+          {project.role}, {project.year}
+        </p>
 
-        <div className="cs-block">
-          <div className="cs-row cs-right">
-            <span className="cs-tag">Role: {project.role.split(",")[0]}</span>
-          </div>
-          <div className="cs-scatter" aria-hidden="true">
-            {dots.map((d, i) => (
-              <i
-                key={i}
-                style={{ left: `${d.x}%`, top: `${d.y}%`, animationDelay: `${d.d}s` }}
-                data-bright={d.s}
-              />
-            ))}
-          </div>
-          <div className="cs-row cs-area">
-            <span>Year</span>
-            <strong>{project.year}</strong>
-          </div>
-        </div>
-
-        <div className="cs-block cs-last">
-          <p className="cs-row cs-mint">Built with</p>
-          <div className="cs-bars" aria-hidden="true">
-            {bars.map((h, i) => (
-              <i key={i} style={{ height: `${h}%`, animationDelay: `${(i % 7) * 0.18}s` }} data-hi={i % 4 === 1} />
-            ))}
-          </div>
-          <ul className="built">
-            {project.stack.map((name) => (
-              <li key={name}>
-                <TechIcon name={name} />
-                {name}
+        <ol className="cs-points" role="list">
+          {points.map((p, i) => {
+            const on = active === i;
+            return (
+              <li key={p.id} data-active={on}>
+                <h4>
+                  <button type="button" aria-expanded={on} aria-controls={`cs-point-${p.id}`} onClick={() => setActive(i)}>
+                    <span className="cs-num" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    {p.title}
+                  </button>
+                </h4>
+                <div className="cs-more" id={`cs-point-${p.id}`} inert={!on}>
+                  <div>
+                    <p>{p.body}</p>
+                    <p className="cs-metric">
+                      <span>{p.metricLabel}</span>
+                      <strong>{p.metric}</strong>
+                    </p>
+                  </div>
+                </div>
               </li>
-            ))}
-          </ul>
-          <div className="cs-links">
-            <a href={`/work/${project.slug}/`}>Full project page</a>
-            {project.live && (
-              <a href={project.live} target="_blank" rel="noopener noreferrer">
-                Visit live site<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            )}
-            {project.code && (
-              <a href={project.code} target="_blank" rel="noopener noreferrer">
-                View code<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            )}
-          </div>
-        </div>
-      </aside>
-    </div>
-  );
-}
+            );
+          })}
+        </ol>
 
-function Pips({ n }: { n: number }) {
-  return (
-    <span className="pips" aria-hidden="true">
-      {Array.from({ length: 3 }, (_, i) => (
-        <i key={i} data-on={i < n} />
-      ))}
-    </span>
+        <ul className="built" aria-label="Built with">
+          {project.stack.slice(0, 6).map((name) => (
+            <li key={name}>
+              <TechIcon name={name} />
+              {name}
+            </li>
+          ))}
+        </ul>
+        <div className="cs-links">
+          <a className="btn solid" href={`/work/${project.slug}/`}>
+            Full project page
+          </a>
+          {project.live && (
+            <a className="btn" href={project.live} target="_blank" rel="noopener noreferrer">
+              Live site<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
