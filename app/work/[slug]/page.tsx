@@ -127,17 +127,10 @@ export default async function ProjectPage({ params }: Props) {
                 </span>
               </dd>
             </div>
-            {p.focus ? (
-              <div>
-                <dt>My focus</dt>
-                <dd>{p.focus}</dd>
-              </div>
-            ) : (
-              <div>
-                <dt>Type</dt>
-                <dd>{p.kind === "Client" ? "Client work" : "Product"}</dd>
-              </div>
-            )}
+            <div>
+              <dt>Type</dt>
+              <dd>{p.kind === "Client" ? "Client work" : "Product"}</dd>
+            </div>
           </dl>
         </header>
 
@@ -157,7 +150,7 @@ export default async function ProjectPage({ params }: Props) {
           </section>
           )}
           <section className="pp-section" aria-labelledby="pp-approach">
-            <h2 id="pp-approach">{flow ? "My part" : "Approach"}</h2>
+            <h2 id="pp-approach">{flow ? "The result" : "Approach"}</h2>
             <p>{p.approach}</p>
           </section>
           {!flow && (
@@ -173,7 +166,7 @@ export default async function ProjectPage({ params }: Props) {
 
           {study && (
             <section className="pp-section pp-wide" aria-labelledby="pp-close">
-              <h2 id="pp-close">{flow ? "What I worked on" : "A closer look"}</h2>
+              <h2 id="pp-close">{flow ? "What was achieved" : "A closer look"}</h2>
               <div className="pp-terrain" style={{ backgroundImage: `url(${study.terrain})` }}>
                 <ul className="pp-points" role="list">
                   {study.points.map((pt) => (

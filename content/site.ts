@@ -41,7 +41,6 @@ export type Project = {
   live?: string;
   code?: string;
   kind: "Product" | "Client";
-  focus?: string;
 };
 
 export const projects: Project[] = [
@@ -51,13 +50,12 @@ export const projects: Project[] = [
     year: "2026",
     role: "Full-stack developer",
     kind: "Product",
-    focus: "Backend, security and billing",
     summary: "Reads long, complex documents and shows the findings, risks, evidence and decisions inside them.",
     overview:
       "A document intelligence app for teams whose work lives in documents. Upload a PDF, Word file, spreadsheet or image, and it pulls out what matters with links back to the source.",
     challenge: "Making AI findings trustworthy enough to act on, across very different file types.",
     approach:
-      "Most of my time went into the backend: keeping each workspace's files private, charging fairly for AI work, and recovering when a step fails. In the interface, every finding opens the passage it came from.",
+      "Each workspace's files stay private, a document is charged only once its results are ready, and a failed run costs nothing. Every finding opens the passage it came from.",
     highlights: [
       "Findings linked to highlighted source passages",
       "Deadlines turned into reminders",
@@ -74,13 +72,12 @@ export const projects: Project[] = [
     year: "2026",
     role: "Full-stack developer, team project",
     kind: "Product",
-    focus: "Backend, security and payments",
     summary: "Event ticketing for Kenya: checkout in shillings, a QR ticket for every seat, and scanning at the door.",
     overview:
       "An event ticketing platform built with a small team. Organizers run events from their own workspace, buyers pay through Paystack, and door staff scan tickets on their phones.",
     challenge: "Selling tickets without overselling or losing a payment, even when many people buy at once.",
     approach:
-      "I focused on the backend, where the money and the tickets have to agree. The server sets every price, each payment is confirmed with Paystack before it counts, and the database itself refuses to sell a seat twice.",
+      "Money and tickets always agree. The server sets every price, each payment is confirmed with Paystack before it counts, and the database itself refuses to sell a seat twice.",
     highlights: [
       "Paystack checkout in KES",
       "Individual QR ticket and PDF per seat",
@@ -98,7 +95,7 @@ export const projects: Project[] = [
     kind: "Product",
     summary: "End-to-end ticket management with role-based access, automated notifications, M-Pesa and Paystack payments, and an analytics dashboard.",
     overview:
-      "A ticketing platform built for high volume, with real-time updates and reporting that turns ticket history into business insight. I led the technical side of the build.",
+      "A ticketing platform built for high volume, with real-time updates and reporting that turns ticket history into business insight.",
     challenge:
       "Handling a high volume of tickets with real-time updates, while keeping a complete history for reporting.",
     approach:
@@ -122,7 +119,7 @@ export const projects: Project[] = [
     kind: "Product",
     summary: "Student accommodation search, booking and M-Pesa payment, with admin dashboards.",
     overview:
-      "A platform connecting students with accommodation. I built both the frontend and backend: search, booking, payments and the admin side.",
+      "A platform connecting students with accommodation. It covers search, booking, payments and the admin side.",
     challenge:
       "Complex search queries and heavy, high-resolution photos, without slowing the site down or weakening sign-in security.",
     approach:
@@ -146,7 +143,7 @@ export const projects: Project[] = [
     kind: "Product",
     summary: "Custom fridge-magnet orders: design upload, order tracking and delivery across several cities.",
     overview:
-      "A complete ordering system for custom magnets, built alone. Customers upload a design, pay, and follow the order until it's delivered.",
+      "A complete ordering system for custom magnets. Customers upload a design, pay, and follow the order until it's delivered.",
     challenge:
       "Making design uploads easy for customers while keeping orders and deliveries in several cities in sync.",
     approach:
@@ -192,7 +189,7 @@ export const projects: Project[] = [
     kind: "Product",
     summary: "Ordering, restaurant management, payments and live order tracking.",
     overview:
-      "A food ordering and delivery platform covering everything from the customer's order to the rider's route. I lead the team building it.",
+      "A food ordering and delivery platform covering everything from the customer's order to the rider's route.",
     challenge:
       "Coordinating live GPS tracking, orders, payments and vendor inventory without the customer feeling any of the complexity.",
     approach:
