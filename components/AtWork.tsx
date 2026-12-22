@@ -1,15 +1,51 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import MotionButton from "./MotionButton";
+import { useMotion } from "./useMotion";
 import { person } from "@/content/site";
 
-// Daniel at his desk: a rendered 3D scene in three layers (room, body, head) with live code on
-// the monitor in between. All motion is CSS, so it rests for people who ask for reduced motion.
+type Part = ["k" | "f" | "t", string];
+const LINES: Part[][] = [
+  [["k", "const "], ["t", "order = "], ["k", "await "], ["f", "pay"], ["t", "(cart)"]],
+  [["k", "if "], ["t", "(order.paid) {"]],
+  [["k", "  await "], ["f", "issueTickets"], ["t", "(order)"]],
+  [["k", "  await "], ["f", "notify"], ["t", "(order.buyer)"]],
+  [["t", "} "], ["k", "else "], ["t", "{"]],
+  [["k", "  await "], ["f", "releaseSeats"], ["t", "(order)"]],
+  [["t", "}"]],
+];
+const GAP = 4; // ticks of rest between lines
+let at = 0;
+const CODE = LINES.map((parts) => {
+  const length = parts.reduce((n, [, t]) => n + t.length, 0);
+  const line = { parts, length, start: at };
+  at += length + GAP;
+  return line;
+});
+const TOTAL = at;
+const END = TOTAL + 50; // hold the finished file before starting again
+
+// Daniel at his desk: a rendered 3D scene in three layers (room, body, head) with code being
+// typed on the monitor in between. Starts finished, so it reads well without JavaScript too.
 export default function AtWork() {
+  const { ref, playing, running, toggle } = useMotion<HTMLElement>();
+  const [typed, setTyped] = useState(END);
+
+  useEffect(() => {
+    if (!running) return;
+    const id = window.setInterval(() => setTyped((n) => (n >= END ? 0 : n + 1)), 75);
+    return () => window.clearInterval(id);
+  }, [running]);
+
   return (
-    <figure className="atwork glass-frame">
+    <figure ref={ref} className="atwork glass-frame" data-playing={running}>
       <div
         className="desk"
         role="img"
         aria-label={`${person.name} at his desk, wearing headphones. Code for a ticket checkout is being typed on the monitor.`}
       >
+        <div className="desk-scene">
         <img src="/desk-room.webp" alt="" width={1760} height={1100} loading="lazy" className="desk-room" />
         <svg viewBox="0 0 960 600" className="desk-layer" aria-hidden="true">
           <defs>
@@ -26,30 +62,39 @@ export default function AtWork() {
             <circle cx="427" cy="249.5" r="2.6" fill="#6d8591" /><circle cx="436" cy="249.5" r="2.6" fill="#6d8591" /><circle cx="445" cy="249.5" r="2.6" fill="#6d8591" />
             <rect x="426" y="265" width="24" height="3.6" rx="1.8" fill="#93a8b2" opacity="0.7" />
             <rect x="428" y="277" width="34" height="4" rx="2" fill="#6d8591" opacity="0.55" /><rect x="434" y="290" width="26" height="4" rx="2" fill="#6d8591" opacity="0.55" /><rect x="434" y="303" width="32" height="4" rx="2" fill="#8fd6c6" opacity="1" /><rect x="428" y="316" width="38" height="4" rx="2" fill="#6d8591" opacity="0.55" /><rect x="434" y="329" width="22" height="4" rx="2" fill="#6d8591" opacity="0.55" /><rect x="434" y="342" width="30" height="4" rx="2" fill="#6d8591" opacity="0.55" /><rect x="434" y="355" width="27" height="4" rx="2" fill="#6d8591" opacity="0.55" /><rect x="428" y="368" width="36" height="4" rx="2" fill="#6d8591" opacity="0.55" />
-            <text x="489" y="279" className="dk-num">1</text>
-            <text x="502" y="279" className="dk-code dk-l0"><tspan className="c-k">{"const\u00a0"}</tspan><tspan className="c-t">{"order\u00a0=\u00a0"}</tspan><tspan className="c-k">{"await\u00a0"}</tspan><tspan className="c-f">{"pay"}</tspan><tspan className="c-t">{"(cart)"}</tspan></text>
-            <rect x="503" y="269.5" width="1.6" height="12" className="dk-caret dk-c0" />
-            <text x="489" y="296" className="dk-num">2</text>
-            <text x="502" y="296" className="dk-code dk-l1"><tspan className="c-k">{"if\u00a0"}</tspan><tspan className="c-t">{"(order.paid)\u00a0{"}</tspan></text>
-            <rect x="503" y="286.5" width="1.6" height="12" className="dk-caret dk-c1" />
-            <text x="489" y="313" className="dk-num">3</text>
-            <text x="502" y="313" className="dk-code dk-l2"><tspan className="c-k">{"\u00a0\u00a0await\u00a0"}</tspan><tspan className="c-f">{"issueTickets"}</tspan><tspan className="c-t">{"(order)"}</tspan></text>
-            <rect x="503" y="303.5" width="1.6" height="12" className="dk-caret dk-c2" />
-            <text x="489" y="330" className="dk-num">4</text>
-            <text x="502" y="330" className="dk-code dk-l3"><tspan className="c-k">{"\u00a0\u00a0await\u00a0"}</tspan><tspan className="c-f">{"notify"}</tspan><tspan className="c-t">{"(order.buyer)"}</tspan></text>
-            <rect x="503" y="320.5" width="1.6" height="12" className="dk-caret dk-c3" />
-            <text x="489" y="347" className="dk-num">5</text>
-            <text x="502" y="347" className="dk-code dk-l4"><tspan className="c-t">{"}\u00a0"}</tspan><tspan className="c-k">{"else\u00a0"}</tspan><tspan className="c-t">{"{"}</tspan></text>
-            <rect x="503" y="337.5" width="1.6" height="12" className="dk-caret dk-c4" />
-            <text x="489" y="364" className="dk-num">6</text>
-            <text x="502" y="364" className="dk-code dk-l5"><tspan className="c-k">{"\u00a0\u00a0await\u00a0"}</tspan><tspan className="c-f">{"releaseSeats"}</tspan><tspan className="c-t">{"(order)"}</tspan></text>
-            <rect x="503" y="354.5" width="1.6" height="12" className="dk-caret dk-c5" />
-            <text x="489" y="381" className="dk-num">7</text>
-            <text x="502" y="381" className="dk-code dk-l6"><tspan className="c-t">{"}"}</tspan></text>
-            <rect x="503" y="371.5" width="1.6" height="12" className="dk-caret dk-c6" />
+            {CODE.map((line, i) => {
+              const y = 279 + i * 18.6;
+              const shown = Math.max(0, Math.min(line.length, typed - line.start));
+              let left = shown;
+              return (
+                <g key={i}>
+                  <text x="488" y={y} className="dk-num">
+                    {String(i + 1)}
+                  </text>
+                  <text x="501" y={y} className="dk-code">
+                    {line.parts.map(([kind, text], k) => {
+                      const part = text.slice(0, Math.max(0, left));
+                      left -= text.length;
+                      return (
+                        <tspan key={k} className={`c-${kind}`}>
+                          {part.replace(/ /g, "\u00a0")}
+                        </tspan>
+                      );
+                    })}
+                  </text>
+                  {running && typed >= line.start && typed < line.start + line.length + 1 && (
+                    <rect x={502 + shown * 7.8} y={y - 11} width="2" height="14" fill="#fbfcfc" />
+                  )}
+                </g>
+              );
+            })}
             <rect x="479" y="405" width="309" height="49" fill="#0d1a20" opacity="0.5" />
-            <text x="489" y="421" className="dk-term">$ php artisan test</text>
-            <text x="489" y="438" className="dk-term dk-pass">All tests passed</text>
+            <text x="489" y="422" className="dk-term">$ php artisan test</text>
+            {typed >= TOTAL + 6 && (
+              <text x="489" y="439" className="dk-term dk-pass">
+                All tests passed
+              </text>
+            )}
           </g>
         </svg>
         <img src="/desk-body.webp" alt="" width={611} height={409} loading="lazy" className="desk-part desk-body" style={{ left: "12.39%", top: "62.82%", width: "34.72%" }} />
@@ -58,7 +103,9 @@ export default function AtWork() {
           <path d="M887 505 q-8 -14 0 -28 q8 -14 0 -30" />
           <path d="M897 505 q8 -16 0 -30 q-8 -14 1 -30" />
         </svg>
+        </div>
       </div>
+      <MotionButton playing={playing} onClick={toggle} what="the desk animation" />
     </figure>
   );
 }

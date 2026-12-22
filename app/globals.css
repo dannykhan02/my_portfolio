@@ -2380,58 +2380,29 @@ p {
   animation: desk-look 9s ease-in-out infinite;
 }
 @keyframes desk-breathe {
-  50% { transform: scale(1.003, 1.006); }
+  25% { transform: scale(1.004, 1.012) rotate(0.35deg); }
+  60% { transform: rotate(-0.35deg); }
 }
 @keyframes desk-look {
   0%, 100% { transform: none; }
-  22% { transform: rotate(0.9deg); }
-  48% { transform: rotate(-0.5deg); }
-  70% { transform: rotate(1.4deg); }
+  22% { transform: rotate(2deg); }
+  48% { transform: rotate(-1.6deg); }
+  70% { transform: rotate(2.6deg); }
 }
 .dk-code,
 .dk-num,
 .dk-tab,
 .dk-term {
-  font: 400 11px var(--font-mono);
+  font: 400 13px var(--font-mono);
   fill: #e6eef0;
 }
 .dk-num { font-size: 8.5px; fill: #93a8b2; }
 .dk-tab,
-.dk-term { font-size: 9.5px; }
+.dk-term { font-size: 10.5px; }
 .dk-code .c-k { fill: #9ccbe6; }
 .dk-code .c-f { fill: #a6ecdc; }
 .dk-code .c-t { fill: #eaf1f2; }
-.dk-caret { fill: #fbfcfc; opacity: 0; }
-.dk-pass { fill: #a6ecdc; animation: dk-pass 16s linear infinite; }
-@keyframes dk-pass { 0%, 63.8% { opacity: 0; } 64.8%, 96% { opacity: 1; } 96.5%, 100% { opacity: 0; } }
-@keyframes dk-l0 { 0%, 3.75% { clip-path: inset(-3px 100% -3px 0); animation-timing-function: steps(29, end); } 10.94%, 96% { clip-path: inset(-3px 0 -3px 0); } 96.5%, 100% { clip-path: inset(-3px 100% -3px 0); } }
-@keyframes dk-c0 { 0%, 3.74% { opacity: 0; transform: none; } 3.75% { opacity: 1; transform: none; animation-timing-function: steps(29, end); } 10.94% { opacity: 1; transform: translateX(191.4px); } 11.94%, 100% { opacity: 0; transform: translateX(191.4px); } }
-.dk-l0 { animation: dk-l0 16s linear infinite; }
-.dk-c0 { animation: dk-c0 16s linear infinite; }
-@keyframes dk-l1 { 0%, 12.19% { clip-path: inset(-3px 100% -3px 0); animation-timing-function: steps(17, end); } 19.38%, 96% { clip-path: inset(-3px 0 -3px 0); } 96.5%, 100% { clip-path: inset(-3px 100% -3px 0); } }
-@keyframes dk-c1 { 0%, 12.18% { opacity: 0; transform: none; } 12.19% { opacity: 1; transform: none; animation-timing-function: steps(17, end); } 19.38% { opacity: 1; transform: translateX(112.2px); } 20.38%, 100% { opacity: 0; transform: translateX(112.2px); } }
-.dk-l1 { animation: dk-l1 16s linear infinite; }
-.dk-c1 { animation: dk-c1 16s linear infinite; }
-@keyframes dk-l2 { 0%, 20.62% { clip-path: inset(-3px 100% -3px 0); animation-timing-function: steps(27, end); } 27.81%, 96% { clip-path: inset(-3px 0 -3px 0); } 96.5%, 100% { clip-path: inset(-3px 100% -3px 0); } }
-@keyframes dk-c2 { 0%, 20.61% { opacity: 0; transform: none; } 20.62% { opacity: 1; transform: none; animation-timing-function: steps(27, end); } 27.81% { opacity: 1; transform: translateX(178.2px); } 28.81%, 100% { opacity: 0; transform: translateX(178.2px); } }
-.dk-l2 { animation: dk-l2 16s linear infinite; }
-.dk-c2 { animation: dk-c2 16s linear infinite; }
-@keyframes dk-l3 { 0%, 29.06% { clip-path: inset(-3px 100% -3px 0); animation-timing-function: steps(27, end); } 36.25%, 96% { clip-path: inset(-3px 0 -3px 0); } 96.5%, 100% { clip-path: inset(-3px 100% -3px 0); } }
-@keyframes dk-c3 { 0%, 29.05% { opacity: 0; transform: none; } 29.06% { opacity: 1; transform: none; animation-timing-function: steps(27, end); } 36.25% { opacity: 1; transform: translateX(178.2px); } 37.25%, 100% { opacity: 0; transform: translateX(178.2px); } }
-.dk-l3 { animation: dk-l3 16s linear infinite; }
-.dk-c3 { animation: dk-c3 16s linear infinite; }
-@keyframes dk-l4 { 0%, 37.50% { clip-path: inset(-3px 100% -3px 0); animation-timing-function: steps(8, end); } 44.69%, 96% { clip-path: inset(-3px 0 -3px 0); } 96.5%, 100% { clip-path: inset(-3px 100% -3px 0); } }
-@keyframes dk-c4 { 0%, 37.49% { opacity: 0; transform: none; } 37.50% { opacity: 1; transform: none; animation-timing-function: steps(8, end); } 44.69% { opacity: 1; transform: translateX(52.8px); } 45.69%, 100% { opacity: 0; transform: translateX(52.8px); } }
-.dk-l4 { animation: dk-l4 16s linear infinite; }
-.dk-c4 { animation: dk-c4 16s linear infinite; }
-@keyframes dk-l5 { 0%, 45.94% { clip-path: inset(-3px 100% -3px 0); animation-timing-function: steps(27, end); } 53.12%, 96% { clip-path: inset(-3px 0 -3px 0); } 96.5%, 100% { clip-path: inset(-3px 100% -3px 0); } }
-@keyframes dk-c5 { 0%, 45.93% { opacity: 0; transform: none; } 45.94% { opacity: 1; transform: none; animation-timing-function: steps(27, end); } 53.12% { opacity: 1; transform: translateX(178.2px); } 54.12%, 100% { opacity: 0; transform: translateX(178.2px); } }
-.dk-l5 { animation: dk-l5 16s linear infinite; }
-.dk-c5 { animation: dk-c5 16s linear infinite; }
-@keyframes dk-l6 { 0%, 54.38% { clip-path: inset(-3px 100% -3px 0); animation-timing-function: steps(1, end); } 61.56%, 96% { clip-path: inset(-3px 0 -3px 0); } 96.5%, 100% { clip-path: inset(-3px 100% -3px 0); } }
-@keyframes dk-c6 { 0%, 54.37% { opacity: 0; transform: none; } 54.38% { opacity: 1; transform: none; animation-timing-function: steps(1, end); } 61.56% { opacity: 1; transform: translateX(6.6px); } 62.56%, 100% { opacity: 0; transform: translateX(6.6px); } }
-.dk-l6 { animation: dk-l6 16s linear infinite; }
-.dk-c6 { animation: dk-c6 16s linear infinite; }
+.dk-term.dk-pass { fill: #a6ecdc; }
 .desk-steam path {
   fill: none;
   stroke: #fff;
@@ -2450,7 +2421,52 @@ p {
 .hs-fan { animation: hs-spin 1.6s linear infinite; }
 @keyframes hs-spin { to { transform: rotate(360deg); } }
 .hs-lbl { font-size: 12px; fill: var(--ink); }
-@media (prefers-reduced-motion: reduce) {
-  .desk *,
-  .hs-fan { animation: none !important; }
+/* moving only while playing and on screen; the button decides, so reduced motion can opt in */
+[data-playing="false"] .desk-part,
+[data-playing="false"] .desk-steam path,
+[data-playing="false"] .hs-fan {
+  animation-play-state: paused;
+}
+.desk-scene {
+  position: relative;
+}
+.atwork,
+.hs {
+  position: relative;
+}
+.motion-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 0.85rem;
+  border: 0;
+  border-radius: 22px;
+  background: rgba(26, 43, 50, 0.88);
+  color: var(--paper);
+  font: 500 0.95rem/1 var(--font-sans);
+  cursor: pointer;
+}
+.motion-btn:hover {
+  background: var(--slate-deep);
+}
+.motion-btn:focus-visible {
+  outline: 3px solid var(--paper);
+  box-shadow: 0 0 0 6px var(--slate-deep);
+}
+/* Phones: move the camera in on Daniel and the monitor so the code is readable */
+@media (max-width: 640px) {
+  .desk-scene {
+    width: 164%;
+    margin-left: -36.2%;
+  }
+}
+.hs .motion-btn {
+  right: auto;
+  left: 12px;
 }

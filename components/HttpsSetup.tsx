@@ -1,32 +1,34 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import MotionButton from "./MotionButton";
+import { useMotion } from "./useMotion";
 
 // How HTTPS works, shown on a desk setup: DNS lookup, TLS handshake, then an encrypted request and response.
-// A rendered 3D scene with a live SVG layer on top, timed with SMIL (14s loop). For reduced motion it rests on the finished, encrypted frame.
+// A rendered 3D scene with a live SVG layer on top, timed with SMIL (14s loop). It rests on the finished,
+// encrypted frame until it plays.
 
 export default function HttpsSetup() {
+  const { ref, playing, running, toggle } = useMotion<HTMLElement>();
   const svgRef = useRef<SVGSVGElement>(null);
+  const started = useRef(false);
 
   useEffect(() => {
     const svg = svgRef.current;
-    if (!svg) return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => {
-      if (mq.matches) {
-        svg.pauseAnimations();
-        svg.setCurrentTime(12.2);
-      } else {
-        svg.unpauseAnimations();
-      }
-    };
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, []);
+    if (!svg?.pauseAnimations) return;
+    if (running) {
+      // begin the story from the first step the first time it plays
+      if (!started.current) svg.setCurrentTime(0);
+      started.current = true;
+      svg.unpauseAnimations();
+    } else {
+      svg.pauseAnimations();
+      if (!started.current) svg.setCurrentTime(12.2); // finished state: page loaded, line secured
+    }
+  }, [running]);
 
   return (
-    <figure className="hs glass-frame">
+    <figure ref={ref} className="hs glass-frame" data-playing={running}>
       <div className="hs-stage">
         <img src="/https-setup.webp" alt="" width={1040} height={960} loading="lazy" className="hs-photo" />
         <img src="/https-fan.webp" alt="" width={96} height={96} loading="lazy" className="hs-fan" style={{ left: "59.81%", top: "63.75%", width: "9.23%" }} />
@@ -135,6 +137,7 @@ export default function HttpsSetup() {
   <animate attributeName="opacity" dur="14.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7286;0.7393;0.8071;0.8179;1"/></g>
       </svg>
       </div>
+      <MotionButton playing={playing} onClick={toggle} what="the HTTPS animation" />
     </figure>
   );
 }
