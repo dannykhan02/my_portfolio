@@ -19,7 +19,7 @@ export const person = {
 
 export const about = [
   "I'm a full-stack developer based in Nairobi. Most days that means React and TypeScript on the front, and Laravel or Python on the back.",
-  "A lot of my work ends up touching money and bookings, so I spend time on the quiet parts: sign-in, permissions, payment callbacks and keeping databases quick.",
+  "Most of my work sits on the backend: security, billing and the cases people rarely see, like a payment that arrives late or a job that runs twice. I build the interface too, so both sides fit together.",
   "I'm open to freelance projects and full-time roles.",
 ];
 
@@ -41,6 +41,7 @@ export type Project = {
   live?: string;
   code?: string;
   kind: "Product" | "Client";
+  focus?: string;
 };
 
 export const projects: Project[] = [
@@ -50,12 +51,13 @@ export const projects: Project[] = [
     year: "2026",
     role: "Full-stack developer",
     kind: "Product",
+    focus: "Backend, security and billing",
     summary: "Reads long, complex documents and shows the findings, risks, evidence and decisions inside them.",
     overview:
       "A document intelligence app for teams whose work lives in documents. Upload a PDF, Word file, spreadsheet or image, and it pulls out what matters with links back to the source.",
     challenge: "Making AI findings trustworthy enough to act on, across very different file types.",
     approach:
-      "Every finding is tied to the passage it came from and highlighted in the original file. Claude does the reading; PostgreSQL with pgvector handles search.",
+      "Most of my time went into the backend: keeping each workspace's files private, charging fairly for AI work, and recovering when a step fails. In the interface, every finding opens the passage it came from.",
     highlights: [
       "Findings linked to highlighted source passages",
       "Deadlines turned into reminders",
@@ -72,12 +74,13 @@ export const projects: Project[] = [
     year: "2026",
     role: "Full-stack developer, team project",
     kind: "Product",
+    focus: "Backend, security and payments",
     summary: "Event ticketing for Kenya: checkout in shillings, a QR ticket for every seat, and scanning at the door.",
     overview:
       "An event ticketing platform built with a small team. Organizers run events from their own workspace, buyers pay through Paystack, and door staff scan tickets on their phones.",
     challenge: "Selling tickets without overselling or losing a payment, even when many people buy at once.",
     approach:
-      "Totals are fixed at reservation, every payment attempt is saved before the provider is called, and database constraints guarantee one ticket per seat.",
+      "I focused on the backend, where the money and the tickets have to agree. The server sets every price, each payment is confirmed with Paystack before it counts, and the database itself refuses to sell a seat twice.",
     highlights: [
       "Paystack checkout in KES",
       "Individual QR ticket and PDF per seat",
@@ -368,17 +371,17 @@ export const caseStudies: Record<string, { terrain: string; points: Point[] }> =
   docintel: {
     terrain: "/terrain-a.webp",
     points: [
-      { id: "01", title: "Source evidence", body: "Every finding links back to the passage it came from, highlighted in the original file.", metricLabel: "File types", metric: "4", x: 22, y: 26 },
-      { id: "02", title: "Findings and deadlines", body: "Claude reads long documents and pulls out risks, decisions and deadlines. Deadlines can become reminders.", metricLabel: "Model", metric: "Claude", x: 58, y: 64 },
-      { id: "03", title: "Related documents", body: "Embeddings stored in PostgreSQL with pgvector make it possible to search and compare related documents.", metricLabel: "Vector search", metric: "pgvector", x: 80, y: 22 },
+      { id: "01", title: "Security", body: "Search only looks inside your own workspace, uploads are scanned for malware, and the audit log can't be edited afterwards.", metricLabel: "Audit log", metric: "Locked", x: 22, y: 26 },
+      { id: "02", title: "Billing", body: "Credits are held while a document is read and charged once, when its results are published.", metricLabel: "Failed run", metric: "No charge", x: 58, y: 64 },
+      { id: "03", title: "Interface", body: "Findings open the exact passage they came from, highlighted in the original file, so people can check the AI.", metricLabel: "Every finding", metric: "Sourced", x: 80, y: 22 },
     ],
   },
   kibo: {
     terrain: "/terrain-b.webp",
     points: [
-      { id: "01", title: "Checkout", body: "The total is fixed when tickets are reserved, and each payment attempt is saved before Paystack is called.", metricLabel: "Currency", metric: "KES", x: 24, y: 34 },
-      { id: "02", title: "QR tickets", body: "Every seat gets its own ticket with a QR code and a PDF. The code is stored as a hash, never shown in lists.", metricLabel: "Tickets", metric: "1 per seat", x: 52, y: 70 },
-      { id: "03", title: "At the door", body: "Door staff scan tickets on their phones, and organizers sign in with two-step verification.", metricLabel: "Organizer sign-in", metric: "2-step", x: 78, y: 28 },
+      { id: "01", title: "Security", body: "Ticket codes are long random secrets, stored hashed and encrypted. Organizers sign in with two-step verification.", metricLabel: "Organizer sign-in", metric: "2-step", x: 24, y: 34 },
+      { id: "02", title: "Payments", body: "Prices come from the server, and a payment only counts after it's confirmed with Paystack.", metricLabel: "Each order", metric: "Paid once", x: 52, y: 70 },
+      { id: "03", title: "The rush", body: "Tested with 1,000 attempts at 100 tickets. Exactly 100 were held and the rest were refused.", metricLabel: "Oversold", metric: "0", x: 78, y: 28 },
     ],
   },
   hostels: {
@@ -387,6 +390,42 @@ export const caseStudies: Record<string, { terrain: string; points: Point[] }> =
       { id: "01", title: "Search and booking", body: "Students search for accommodation and book a room, with photos that load as they scroll.", metricLabel: "Page load time", metric: "\u221250%", x: 30, y: 58 },
       { id: "02", title: "M-Pesa payments", body: "Bookings are paid through the M-Pesa API.", metricLabel: "Payments", metric: "M-Pesa", x: 66, y: 30 },
       { id: "03", title: "Secure sign-in", body: "JWT sign-in with role-based access keeps student and admin areas apart.", metricLabel: "Access", metric: "Role-based", x: 84, y: 70 },
+    ],
+  },
+};
+
+// "When things go wrong": one request path per project, with three cases to pick from.
+// Each case matches behaviour covered by that project's automated tests.
+export type Flow = {
+  steps: { where: string; name: string }[];
+  cases: { label: string; stopsAt?: number; result: string; body: string }[];
+};
+
+export const flows: Record<string, Flow> = {
+  docintel: {
+    steps: [
+      { where: "Browser", name: "Upload" },
+      { where: "Server", name: "Checks" },
+      { where: "Queue", name: "AI reading" },
+      { where: "Billing", name: "Charge" },
+    ],
+    cases: [
+      { label: "All goes well", result: "Charged once", body: "The results are published and the credits are taken in the same step, so one never happens without the other." },
+      { label: "AI reading fails", stopsAt: 2, result: "Nothing charged", body: "The held credits are released and the document can be tried again." },
+      { label: "Same job runs twice", stopsAt: 3, result: "Still charged once", body: "Two workers can finish the same document together. The database lets only one of them take the credits." },
+    ],
+  },
+  kibo: {
+    steps: [
+      { where: "Browser", name: "Checkout" },
+      { where: "Server", name: "Seats held" },
+      { where: "Paystack", name: "Payment check" },
+      { where: "Email and QR", name: "Ticket" },
+    ],
+    cases: [
+      { label: "All goes well", result: "Ticket issued", body: "The order is marked paid and the held seats become sold in one step. Tickets follow." },
+      { label: "Fake payment message", stopsAt: 2, result: "No ticket", body: "A message saying \"paid\" is never enough. The server asks Paystack directly and compares the amount before anything is issued." },
+      { label: "Money arrives late", stopsAt: 3, result: "Held for review", body: "The seats may already be gone, so no ticket is promised. The payment is recorded as a case for staff to resolve." },
     ],
   },
 };

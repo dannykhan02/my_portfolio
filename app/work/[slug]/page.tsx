@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
+import CaseFlow from "@/components/CaseFlow";
 import TechIcon from "@/components/TechIcon";
-import { caseStudies, person, projectOrder, projects } from "@/content/site";
+import { caseStudies, flows, person, projectOrder, projects } from "@/content/site";
 import { SITE_URL, projectUrl } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -41,6 +42,7 @@ export default async function ProjectPage({ params }: Props) {
   const prev = find(order[(i - 1 + order.length) % order.length])!;
   const next = find(order[(i + 1) % order.length])!;
   const study = caseStudies[p.slug];
+  const flow = flows[p.slug];
   const url = `${SITE_URL}${projectUrl(p.slug)}`;
 
   const jsonLd = {
@@ -125,10 +127,17 @@ export default async function ProjectPage({ params }: Props) {
                 </span>
               </dd>
             </div>
-            <div>
-              <dt>Type</dt>
-              <dd>{p.kind === "Client" ? "Client work" : "Product"}</dd>
-            </div>
+            {p.focus ? (
+              <div>
+                <dt>My focus</dt>
+                <dd>{p.focus}</dd>
+              </div>
+            ) : (
+              <div>
+                <dt>Type</dt>
+                <dd>{p.kind === "Client" ? "Client work" : "Product"}</dd>
+              </div>
+            )}
           </dl>
         </header>
 
@@ -141,14 +150,17 @@ export default async function ProjectPage({ params }: Props) {
             <h2 id="pp-overview">Overview</h2>
             <p>{p.overview}</p>
           </section>
+          {!flow && (
           <section className="pp-section" aria-labelledby="pp-challenge">
             <h2 id="pp-challenge">The challenge</h2>
             <p>{p.challenge}</p>
           </section>
+          )}
           <section className="pp-section" aria-labelledby="pp-approach">
-            <h2 id="pp-approach">Approach</h2>
+            <h2 id="pp-approach">{flow ? "My part" : "Approach"}</h2>
             <p>{p.approach}</p>
           </section>
+          {!flow && (
           <section className="pp-section" aria-labelledby="pp-highlights">
             <h2 id="pp-highlights">Highlights</h2>
             <ul className="pp-list" role="list">
@@ -157,10 +169,11 @@ export default async function ProjectPage({ params }: Props) {
               ))}
             </ul>
           </section>
+          )}
 
           {study && (
             <section className="pp-section pp-wide" aria-labelledby="pp-close">
-              <h2 id="pp-close">A closer look</h2>
+              <h2 id="pp-close">{flow ? "What I worked on" : "A closer look"}</h2>
               <div className="pp-terrain" style={{ backgroundImage: `url(${study.terrain})` }}>
                 <ul className="pp-points" role="list">
                   {study.points.map((pt) => (
@@ -175,6 +188,13 @@ export default async function ProjectPage({ params }: Props) {
                   ))}
                 </ul>
               </div>
+            </section>
+          )}
+
+          {flow && (
+            <section className="pp-section pp-wide" aria-labelledby="pp-flow">
+              <h2 id="pp-flow">When things go wrong</h2>
+              <CaseFlow flow={flow} />
             </section>
           )}
 
