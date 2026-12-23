@@ -7,9 +7,9 @@ import { contactLinks } from "./contactLinks";
 import { person } from "@/content/site";
 
 const navLinks = (base: string) => [
-  { href: `${base}#work`, label: "Work", note: "DocIntel, Kibo Pass and other projects" },
-  { href: `${base}#about`, label: "About", note: "Background, experience and how I work" },
-  { href: "#contact", label: "Contact", note: "Email, WhatsApp and profiles" },
+  { href: `${base}#work`, label: "Work", note: "DocIntel, Kibo Pass and other projects", image: "/menu-work.webp" },
+  { href: `${base}#about`, label: "About", note: "Background, experience and how I work", image: "/menu-about.webp" },
+  { href: "#contact", label: "Contact", note: "Email, WhatsApp and profiles", image: "/menu-contact.webp" },
 ];
 
 // On the home page links are in-page anchors; on project pages they point back home.
@@ -68,8 +68,11 @@ export default function TopBar({ home = true }: { home?: boolean }) {
               {links.map((l) => (
                 <li key={l.href}>
                   <a href={l.href} onClick={hide}>
-                    <span className="menu-link-label">{l.label}</span>
-                    <span className="menu-link-note">{l.note}</span>
+                    <span className="menu-link-text">
+                      <span className="menu-link-label">{l.label}</span>
+                      <span className="menu-link-note">{l.note}</span>
+                    </span>
+                    <img src={l.image} alt="" width={400} height={300} loading="lazy" />
                   </a>
                 </li>
               ))}
@@ -87,7 +90,9 @@ export default function TopBar({ home = true }: { home?: boolean }) {
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     {...(download ? { download: true } : {})}
                   >
-                    <Icon size={20} aria-hidden />
+                    <span className="footer-icon" data-brand={label.toLowerCase()}>
+                      <Icon size={20} aria-hidden />
+                    </span>
                   </a>
                 </li>
               ))}
