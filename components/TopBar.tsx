@@ -87,7 +87,7 @@ export default function TopBar({ home = true }: { home?: boolean }) {
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     {...(download ? { download: true } : {})}
                   >
-                    <Icon size={20} stroke={1.6} aria-hidden />
+                    <Icon size={20} aria-hidden />
                   </a>
                 </li>
               ))}
